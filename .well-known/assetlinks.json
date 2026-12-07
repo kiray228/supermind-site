@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.twomind.mindmap",
+      "sha256_cert_fingerprints": [
+        "B8:A4:02:A5:24:B6:F8:0B:C6:E0:BC:AE:80:B6:9C:0C:98:11:97:49:A7:FA:17:BE:B3:CA:EB:FE:2B:32:D8:89",
+        "8C:FB:A5:36:7D:DC:95:73:08:3B:B3:F2:D1:2D:7C:37:A4:4D:D8:20:A0:1B:08:67:3D:00:F6:35:87:36:BA:09"
+      ]
+    }
+  }
+]

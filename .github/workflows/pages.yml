@@ -57,6 +57,8 @@ jobs:
             cp "app-src/dist/$f" _site/
           done
           cp -r site/index.html site/site.css site/img _site/
+          # подтверждение приложения: ссылки supermind.kz/app/#map=… открываются в нём (Android App Links, iPhone Universal Links)
+          cp -r site/.well-known _site/
           echo "${{ steps.sha.outputs.sha }}" > built.txt
       - if: ${{ !(steps.seen.outputs.cache-hit == 'true' && github.event_name == 'schedule') }}
         uses: actions/upload-pages-artifact@v3

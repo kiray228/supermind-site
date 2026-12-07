@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HY3YH5P5XF.app.twomind.mindmap"],
+        "components": [
+          { "/": "/app/*", "#": "map=*", "comment": "ссылка на карту: supermind.kz/app/#map=… открывается в приложении" },
+          { "/": "/app", "#": "map=*" }
+        ]
+      }
+    ]
+  }
+}
