@@ -43,7 +43,7 @@ const UI = {
     footer: 'ТОО «JARVIS SOFT» · Шымкент, Казахстан',
     langName: 'Русский', shotsLabel: 'Скриншоты приложения', updated: 'Обновлено',
     notFound: ['Страница не найдена', 'Такой страницы нет. Возможно, ссылка устарела.', 'На главную'],
-    shots: ['Интеллект-карта «Запуск приложения»', 'Экран «Сегодня»: план дня, привычки и траты', 'Календарь на 3 дня', 'Трекер привычек', 'Заметка со ссылками', 'Личные финансы: счета и траты по категориям'],
+    shots: ['Интеллект-карта «Открытие кофейни»', 'Экран «Сегодня»: задачи, привычки и траты дня', 'Календарь на 3 дня', 'Трекер привычек с сериями', 'Заметка со ссылками', 'Личные финансы: счета и траты по категориям', 'Задачи с приоритетами и тегами', 'Матрица Эйзенхауэра', 'Помодоро-таймер с фоновыми звуками'],
   },
   en: {
     features: 'Features', download: 'Download', faq: 'FAQ', faqTitle: 'Frequently asked questions', guides: 'Guides', open: 'Open app',
@@ -57,7 +57,7 @@ const UI = {
     footer: 'JARVIS SOFT LLP · Shymkent, Kazakhstan',
     langName: 'English', shotsLabel: 'App screenshots', updated: 'Updated',
     notFound: ['Page not found', 'This page doesn’t exist. The link may be outdated.', 'Go to the home page'],
-    shots: ['Mind map “App launch”', 'Today screen: day plan, habits and spending', '3-day calendar', 'Habit tracker', 'A note with links', 'Personal finance: accounts and spending by category'],
+    shots: ['Mind map “Coffee shop launch”', 'Today screen: tasks, habits and spending', '3-day calendar', 'Habit tracker with streaks', 'A note with links', 'Personal finance: accounts and spending by category', 'Tasks with priorities and tags', 'Eisenhower matrix', 'Pomodoro timer with background sounds'],
   },
   kk: {
     features: 'Мүмкіндіктер', download: 'Жүктеу', faq: 'Сұрақтар', faqTitle: 'Жиі қойылатын сұрақтар', guides: 'Мақалалар', open: 'Ашу',
@@ -71,7 +71,7 @@ const UI = {
     footer: '«JARVIS SOFT» ЖШС · Шымкент, Қазақстан',
     langName: 'Қазақша', shotsLabel: 'Қолданбаның скриншоттары', updated: 'Жаңартылды',
     notFound: ['Бет табылмады', 'Мұндай бет жоқ. Сілтеме ескірген болуы мүмкін.', 'Басты бетке'],
-    shots: ['«Қолданбаны іске қосу» ой картасы', '«Бүгін» экраны: күн жоспары, әдеттер және шығындар', '3 күндік күнтізбе', 'Әдет трекері', 'Сілтемелері бар жазба', 'Жеке қаржы: шоттар және санаттар бойынша шығындар'],
+    shots: ['«Кофехана ашу» ой картасы', '«Бүгін» экраны: тапсырмалар, әдеттер және шығындар', '3 күндік күнтізбе', 'Сериялары бар әдет трекері', 'Сілтемелері бар жазба', 'Жеке қаржы: шоттар және санаттар бойынша шығындар', 'Басымдығы мен тегтері бар тапсырмалар', 'Эйзенхауэр матрицасы', 'Фондық дыбыстары бар помодоро таймері'],
   },
 };
 
@@ -133,16 +133,21 @@ function storeButtons(lang) {
   return `<div class="stores">${b('ios', LINKS.appStore, 1)}${b('android', LINKS.play, 1)}${b('win', LINKS.windows, 1)}${b('web', '/app/', 0)}</div>`;
 }
 
+// скриншоты приложения на языке страницы: ru — /img/iphone-N.webp, en и kk — /img/<lang>/iphone-N.webp
+// (снимает scripts/store-shots в репозитории приложения; 1 карта, 2 «Сегодня», 3 календарь, 4 привычки,
+// 5 заметки, 6 финансы, 7 задачи, 8 матрица Эйзенхауэра, 9 фокус)
+const shotSrc = (lang, n) => `/img/${lang === 'ru' ? '' : lang + '/'}iphone-${n}.webp`;
+
 function shots(lang) {
   const alts = UI[lang].shots;
   return `<section class="shots" aria-label="${esc(UI[lang].shotsLabel)}"><div class="shots-in">${alts
-    .map((a, i) => `<img src="/img/iphone-${i + 1}.webp" alt="${esc(a)}" width="240" height="521" loading="lazy">`)
+    .map((a, i) => `<img src="${shotSrc(lang, i + 1)}" alt="${esc(a)}" width="240" height="521" loading="lazy">`)
     .join('')}</div></section>`;
 }
 
 function shot(lang, n) {
   const a = UI[lang].shots[n - 1];
-  return `<figure class="phone"><img src="/img/iphone-${n}.webp" alt="${esc(a)}" width="260" height="564" loading="lazy"></figure>`;
+  return `<figure class="phone"><img src="${shotSrc(lang, n)}" alt="${esc(a)}" width="260" height="564" loading="lazy"></figure>`;
 }
 
 function featureGrid(lang) {
@@ -235,7 +240,7 @@ function appNode(lang) {
     author: { '@id': 'https://jarvissoft.kz/#org' },
     countryOfOrigin: 'KZ',
     image: `${SITE}/img/icon-512.png`,
-    screenshot: [1, 2, 3, 4, 5, 6].map((n) => `${SITE}/img/iphone-${n}.webp`),
+    screenshot: UI[lang].shots.map((_, i) => SITE + shotSrc(lang, i + 1)),
     downloadUrl: [LINKS.appStore, LINKS.play, LINKS.windows],
     installUrl: LINKS.web,
     sameAs: [LINKS.appStore, LINKS.play, LINKS.github],
