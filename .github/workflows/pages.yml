@@ -56,9 +56,9 @@ jobs:
           for f in privacy.html delete-account.html support.html legal.css icon-192.png icon-512.png icon.svg apple-touch-icon.png; do
             cp "app-src/dist/$f" _site/
           done
-          cp -r site/index.html site/site.css site/img _site/
-          # подтверждение приложения: ссылки supermind.kz/app/#map=… открываются в нём (Android App Links, iPhone Universal Links)
-          cp -r site/.well-known _site/
+          # сайт: страницы на трёх языках, sitemap.xml, robots.txt, llms.txt, ключ IndexNow, .well-known
+          # (.well-known — ссылки supermind.kz/app/#map=… открываются в приложении: Android App Links, iPhone Universal Links)
+          node site/build.mjs _site
           echo "${{ steps.sha.outputs.sha }}" > built.txt
       - if: ${{ !(steps.seen.outputs.cache-hit == 'true' && github.event_name == 'schedule') }}
         uses: actions/upload-pages-artifact@v3
@@ -80,3 +80,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # сообщить Bing, Яндексу и другим поисковикам (IndexNow) об обновлённых страницах — только при изменениях сайта
+  indexnow:
+    needs: deploy
+    if: ${{ github.event_name != 'schedule' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: IndexNow
+        run: |
+          sleep 60
+          KEY=5d0c2f8e9a7b41c6b3e1f4a2d8c6e9b7
+          URLS=$(curl -fsS https://supermind.kz/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -cs .)
+          BODY=$(jq -cn --arg key "$KEY" --argjson urls "$URLS" '{host:"supermind.kz",key:$key,keyLocation:("https://supermind.kz/"+$key+".txt"),urlList:$urls}')
+          for EP in https://api.indexnow.org/indexnow https://yandex.com/indexnow; do
+            echo "$EP: $(curl -sS -o /dev/null -w '%{http_code}' -X POST "$EP" -H 'Content-Type: application/json; charset=utf-8' -d "$BODY")"
+          done
