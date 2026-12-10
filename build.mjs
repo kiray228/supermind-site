@@ -43,7 +43,7 @@ const UI = {
     footer: 'ТОО «JARVIS SOFT» · Шымкент, Казахстан',
     langName: 'Русский', shotsLabel: 'Скриншоты приложения', updated: 'Обновлено',
     notFound: ['Страница не найдена', 'Такой страницы нет. Возможно, ссылка устарела.', 'На главную'],
-    shots: ['Интеллект-карта «Открытие кофейни»', 'Экран «Сегодня»: задачи, привычки и траты дня', 'Календарь на 3 дня', 'Трекер привычек с сериями', 'Заметка со ссылками', 'Личные финансы: счета и траты по категориям', 'Задачи с приоритетами и тегами', 'Матрица Эйзенхауэра', 'Помодоро-таймер с фоновыми звуками'],
+    shots: ['Интеллект-карта «Открытие кофейни»', 'Экран «Сегодня»: задачи, привычки и траты дня', 'Календарь на 3 дня', 'Трекер привычек: серии и привычки «бросить»', 'Заметка со ссылками', 'Личные финансы: счета и траты по категориям', 'Задачи с приоритетами и тегами', 'Матрица Эйзенхауэра', 'Помодоро-таймер с фоновыми звуками', 'Утренний ритуал «Спланировать день»: загрузка дня'],
   },
   en: {
     features: 'Features', download: 'Download', faq: 'FAQ', faqTitle: 'Frequently asked questions', guides: 'Guides', open: 'Open app',
@@ -57,7 +57,7 @@ const UI = {
     footer: 'JARVIS SOFT LLP · Shymkent, Kazakhstan',
     langName: 'English', shotsLabel: 'App screenshots', updated: 'Updated',
     notFound: ['Page not found', 'This page doesn’t exist. The link may be outdated.', 'Go to the home page'],
-    shots: ['Mind map “Coffee shop launch”', 'Today screen: tasks, habits and spending', '3-day calendar', 'Habit tracker with streaks', 'A note with links', 'Personal finance: accounts and spending by category', 'Tasks with priorities and tags', 'Eisenhower matrix', 'Pomodoro timer with background sounds'],
+    shots: ['Mind map “Coffee shop launch”', 'Today screen: tasks, habits and spending', '3-day calendar', 'Habit tracker: streaks and habits to quit', 'A note with links', 'Personal finance: accounts and spending by category', 'Tasks with priorities and tags', 'Eisenhower matrix', 'Pomodoro timer with background sounds', 'Morning ritual “Plan the day”: the day’s load'],
   },
   kk: {
     features: 'Мүмкіндіктер', download: 'Жүктеу', faq: 'Сұрақтар', faqTitle: 'Жиі қойылатын сұрақтар', guides: 'Мақалалар', open: 'Ашу',
@@ -71,7 +71,7 @@ const UI = {
     footer: '«JARVIS SOFT» ЖШС · Шымкент, Қазақстан',
     langName: 'Қазақша', shotsLabel: 'Қолданбаның скриншоттары', updated: 'Жаңартылды',
     notFound: ['Бет табылмады', 'Мұндай бет жоқ. Сілтеме ескірген болуы мүмкін.', 'Басты бетке'],
-    shots: ['«Кофехана ашу» ой картасы', '«Бүгін» экраны: тапсырмалар, әдеттер және шығындар', '3 күндік күнтізбе', 'Сериялары бар әдет трекері', 'Сілтемелері бар жазба', 'Жеке қаржы: шоттар және санаттар бойынша шығындар', 'Басымдығы мен тегтері бар тапсырмалар', 'Эйзенхауэр матрицасы', 'Фондық дыбыстары бар помодоро таймері'],
+    shots: ['«Кофехана ашу» ой картасы', '«Бүгін» экраны: тапсырмалар, әдеттер және шығындар', '3 күндік күнтізбе', 'Әдет трекері: сериялар және «тастау» әдеттері', 'Сілтемелері бар жазба', 'Жеке қаржы: шоттар және санаттар бойынша шығындар', 'Басымдығы мен тегтері бар тапсырмалар', 'Эйзенхауэр матрицасы', 'Фондық дыбыстары бар помодоро таймері', '«Күнді жоспарлау» таңғы рәсімі: күн жүктемесі'],
   },
 };
 
@@ -135,13 +135,16 @@ function storeButtons(lang) {
 
 // скриншоты приложения на языке страницы: ru — /img/iphone-N.webp, en и kk — /img/<lang>/iphone-N.webp
 // (снимает scripts/store-shots в репозитории приложения; 1 карта, 2 «Сегодня», 3 календарь, 4 привычки,
-// 5 заметки, 6 финансы, 7 задачи, 8 матрица Эйзенхауэра, 9 фокус)
+// 5 заметки, 6 финансы, 7 задачи, 8 матрица Эйзенхауэра, 9 фокус, 10 ритуал «Спланировать день» — с 1.60)
 const shotSrc = (lang, n) => `/img/${lang === 'ru' ? '' : lang + '/'}iphone-${n}.webp`;
+
+// лента на главной — в порядке магазинов: карта, ритуал, «Сегодня», привычки, задачи, фокус, финансы, заметки, матрица, календарь
+const SHOTS_ORDER = [1, 10, 2, 4, 7, 9, 6, 5, 8, 3];
 
 function shots(lang) {
   const alts = UI[lang].shots;
-  return `<section class="shots" aria-label="${esc(UI[lang].shotsLabel)}"><div class="shots-in">${alts
-    .map((a, i) => `<img src="${shotSrc(lang, i + 1)}" alt="${esc(a)}" width="240" height="521" loading="lazy">`)
+  return `<section class="shots" aria-label="${esc(UI[lang].shotsLabel)}"><div class="shots-in">${SHOTS_ORDER
+    .map((n) => `<img src="${shotSrc(lang, n)}" alt="${esc(alts[n - 1])}" width="240" height="521" loading="lazy">`)
     .join('')}</div></section>`;
 }
 
@@ -180,7 +183,7 @@ function expand(lang, page) {
   let html = page.body
     .replace(/<!--@download-->/g, () => storeButtons(lang))
     .replace(/<!--@shots-->/g, () => shots(lang))
-    .replace(/<!--@shot:(\d)-->/g, (_, n) => shot(lang, +n))
+    .replace(/<!--@shot:(\d+)-->/g, (_, n) => shot(lang, +n))
     .replace(/<!--@features-->/g, () => featureGrid(lang))
     .replace(/<!--@guides-->/g, () => guideList(lang))
     .replace(/<!--@cta-->/g, () => cta(lang));
