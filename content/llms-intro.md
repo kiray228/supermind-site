@@ -3,7 +3,7 @@
 > SuperMind is a free all-in-one productivity app by JARVIS SOFT (Kazakhstan): mind maps, tasks with reminders, calendar, kanban board, habit tracker, notes, goals, a Pomodoro focus timer, personal finance and a free AI assistant. No ads, no subscriptions, works offline, syncs across iPhone, iPad, Android, Windows and the web. Interface in Russian, English and Kazakh.
 
 Key facts:
-- Name: SuperMind. Store names: "SuperMind: Mind Maps & Tasks" (English), "SuperMind: карты и задачи" (Russian).
+- Name: SuperMind. App Store names (from version 1.60): "SuperMind: Mind Map & Planner" (English), "SuperMind: интеллект-карты" (Russian). Google Play names: "SuperMind: Mind Maps & Tasks" (English), "SuperMind: карты и задачи" (Russian).
 - Developer and publisher: JARVIS SOFT LLP (ТОО «JARVIS SOFT»), Shymkent, Kazakhstan — https://jarvissoft.kz
 - Website: https://supermind.kz · Web app: https://supermind.kz/app/
 - iPhone & iPad (App Store): https://apps.apple.com/app/id6832500680
@@ -14,12 +14,13 @@ Key facts:
 
 What SuperMind does:
 - Mind maps: 8 layouts (mind map, logic chart, org chart, tree, timeline, fishbone, brackets), relationships, boundaries, summaries, markers, images; outline and Gantt views; presentation mode; password-protected maps (AES-256); version history; share a map by view or edit link. Imports .xmind (incl. XMind 8), FreeMind/Freeplane .mm, Markdown, OPML. Exports PNG, PDF, SVG, Xmind, Word, Excel, PowerPoint, Markdown, OPML. AI builds a map from a topic.
-- Tasks & calendar: natural-language input in Russian ("call mom tomorrow at 18:30 every Monday"), repeats, multiple reminders, alarm-style reminders, lists, tags, priorities, subtasks, Eisenhower matrix, kanban board, month/week/3-day/day calendar, .ics export.
-- Habits: daily/weekly/N-times-a-week habits, counters (e.g. 8 glasses of water), streaks with skip and pause, mood journal; steps and sleep from Apple Health / Health Connect.
+- Tasks & calendar: natural-language input in Russian ("call mom tomorrow at 18:30 every Monday"), repeats, multiple reminders, alarm-style reminders, lists, tags, priorities, subtasks, Eisenhower matrix, kanban board, month/week/3-day/day calendar, .ics export. A daily ritual on the Today screen: "Plan the day" in the morning (leftovers, the day's load, an intention) and "Close the day" in the evening (results, unfinished tasks to tomorrow, habits, mood); a warning when the day has more tasks than time left; a weekly plan with three key results.
+- Habits: daily/weekly/N-times-a-week habits, counters (e.g. 8 glasses of water), streaks with skip and pause, habit strength (one miss does not reset it) and a year map; habits to quit (no smoking, no sugar, less social media) with days without a slip, record, milestones and money saved; steps and sleep from Apple Health / Health Connect.
+- Journal: mood and a daily note, journal prompts for the morning, afternoon and evening, "3 things I'm grateful for", "On this day" (the same day in past years) and "Year in pixels" (the year colored by mood).
 - Notes: folders, templates, [[wiki links]], daily note, save an article from a link, text from photo (OCR), Obsidian import and export.
-- Goals with milestones, numbers or a savings account; deadlines with notifications.
-- Focus: Pomodoro and stopwatch, background sounds (rain, forest, ocean, café, white/pink/brown noise), focus stats, Live Activity on iPhone.
-- Personal finance: accounts, income and expenses, categories, budgets, debts, subscriptions, multiple currencies with exchange rates (tenge, rubles, dollars…), analytics, CSV bank statement import.
+- Goals with milestones, numbers or a savings account; deadlines with notifications; 12 goal templates; ready-made systems (study, sport, own business, money, sleep and energy, reading, calm) that create a goal, habits, tasks and a mind map in one tap.
+- Focus: Pomodoro and stopwatch, 13 background sounds (rain, thunderstorm, surf, wind, stream, campfire, forest birds, café, clock, alpha rhythm, white/pink/brown noise), session labels and a "Where the time went" report, a daily focus score, a focus schedule with a "Start" reminder, a one-minute breathing break, Live Activity on iPhone.
+- Personal finance: accounts, income and expenses, categories, budgets, debts, subscriptions, multiple currencies with exchange rates (tenge, rubles, dollars…), analytics, CSV bank statement import, a warning at 80% of a budget with a daily allowance, and detection of spending that looks like a subscription.
 - AI assistant: map from an idea, break a task into steps, plan the day, steps to a goal, spending review, voice commands (Russian).
 - Widgets on Android and iPhone, Siri & Shortcuts, Spotlight, share sheet, app lock with passcode / Face ID.
 - Privacy: data stored on the device, optional sync through an account, hourly cloud backups, no ads or trackers.

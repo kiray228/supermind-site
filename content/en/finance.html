@@ -13,6 +13,7 @@
     ["Can I track money in several currencies?", "<p>Yes. Choose a main currency — dollars, euros, tenge, rubles or another. Accounts can be in different currencies, exchange rates update automatically once a day, and the total is calculated in your main currency.</p>"],
     ["Can I import a bank statement?", "<p>Yes, from a CSV file: pick the date, amount and description columns. Duplicates on the account are skipped, and the import can be undone. Other statement formats are not supported yet.</p>"],
     ["How do I log an expense quickly?", "<p>Use the \"+ expense\" button on the Today screen or in the widget. Voice entry of expenses currently works in Russian only.</p>"],
+    ["Will the app warn me when a budget is running out?", "<p>Yes. When spending reaches 80% of a budget, you get a notification with how much you can still spend per day, and the budget line is highlighted. The warning comes once a month.</p>"],
     ["Can anyone else see my finances?", "<p>No. Your data is stored on your device and in your account. There are no ads or trackers. You can add a passcode or Face ID. What the AI assistant may see is up to you in settings.</p>"],
     ["Is SuperMind suitable for a family budget?", "<p>Yes, for tracking shared expenses, category budgets and debts. Several people cannot share the same finances yet — it is easier to keep the budget on one account. For tips, read <a href=\"~/guides/personal-budget/\">How to budget</a>.</p>"]
   ]
@@ -25,9 +26,9 @@
       <li><b>Accounts:</b> cash, cards, savings — in any currency.</li>
       <li><b>Expenses and income</b> by category; one purchase can be split across several categories.</li>
       <li><b>Analytics:</b> a ring of spending by category for a week, month and year.</li>
-      <li><b>Budgets:</b> limits by category and what is left for the month.</li>
+      <li><b>Budgets:</b> limits by category and what is left for the month; at 80% you get a warning with how much you can still spend per day.</li>
       <li><b>Debts:</b> "I owe" and "Owed to me".</li>
-      <li><b>Subscriptions and recurring payments</b>, plus recurring income.</li>
+      <li><b>Subscriptions and recurring payments</b>, plus recurring income. The app points out spending that looks like a subscription.</li>
     </ul>
   </div>
   <!--@shot:6-->
@@ -40,6 +41,14 @@
     <div class="card"><b>🎤 By voice</b><p>Voice entry of expenses currently works in Russian.</p></div>
     <div class="card"><b>📥 Statement import</b><p>Upload a CSV from your bank — duplicates are skipped automatically.</p></div>
     <div class="card"><b>💱 Another currency</b><p>An expense in tenge from a dollar account is converted at the exchange rate.</p></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Budgets under control</h2>
+  <div class="grid two">
+    <div class="card"><b>⚠️ A warning at 80%</b><p>When spending nears the limit, a notification tells you how much you can still spend per day until the end of the month.</p></div>
+    <div class="card"><b>🔍 "Looks like a subscription"</b><p>SuperMind finds recurring spending that looks like a subscription: add it to subscriptions or hide it with "Not a subscription".</p></div>
   </div>
 </section>
 
