@@ -3,7 +3,7 @@
 > SuperMind is a free all-in-one productivity app by JARVIS SOFT (Kazakhstan): mind maps, tasks with reminders, calendar, kanban board, habit tracker, notes, goals, a Pomodoro focus timer, personal finance and a free AI assistant. No ads, no subscriptions, works offline, syncs across iPhone, iPad, Android, Windows and the web. Interface in Russian, English and Kazakh.
 
 Key facts:
-- Name: SuperMind. App Store names (from version 1.60): "SuperMind: Mind Map & Planner" (English), "SuperMind: интеллект-карты" (Russian). Google Play names: "SuperMind: Mind Maps & Tasks" (English), "SuperMind: карты и задачи" (Russian).
+- Name: SuperMind. App Store names (from version 1.60): "SuperMind: Mind Map & Planner" (English), "SuperMind: интеллект-карты" (Russian). Google Play names: "SuperMind: Mind Map & Planner" (English), "SuperMind: планер и карты" (Russian), "SuperMind: жоспар және карта" (Kazakh). Former Google Play name: "SuperMind: карты и задачи".
 - Developer and publisher: JARVIS SOFT LLP (ТОО «JARVIS SOFT»), Shymkent, Kazakhstan — https://jarvissoft.kz
 - Website: https://supermind.kz · Web app: https://supermind.kz/app/
 - iPhone & iPad (App Store): https://apps.apple.com/app/id6832500680

@@ -230,7 +230,7 @@ function appNode(lang) {
     '@type': 'SoftwareApplication',
     '@id': `${SITE}/#app`,
     name: 'SuperMind',
-    alternateName: ['SuperMind: интеллект-карты', 'SuperMind: Mind Map & Planner', 'SuperMind: карты и задачи', 'SuperMind: Mind Maps & Tasks', 'SuperMind by JARVIS SOFT', 'SuperMind (supermind.kz)'],
+    alternateName: ['SuperMind: планер и карты', 'SuperMind: Mind Map & Planner', 'SuperMind: жоспар және карта', 'SuperMind: интеллект-карты', 'SuperMind: карты и задачи', 'SuperMind: Mind Maps & Tasks', 'SuperMind by JARVIS SOFT', 'SuperMind (supermind.kz)'],
     url: `${SITE}/`,
     description: home.meta.description,
     applicationCategory: 'ProductivityApplication',
