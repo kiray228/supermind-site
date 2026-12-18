@@ -56,7 +56,7 @@ jobs:
           for f in privacy.html delete-account.html support.html legal.css icon-192.png icon-512.png icon.svg apple-touch-icon.png; do
             cp "app-src/dist/$f" _site/
           done
-          # сайт: страницы на трёх языках, sitemap.xml, robots.txt, llms.txt, ключ IndexNow, .well-known
+          # сайт: страницы на четырёх языках (ru, en, kk, es), sitemap.xml, robots.txt, llms.txt, ключ IndexNow, .well-known
           # (.well-known — ссылки supermind.kz/app/#map=… открываются в приложении: Android App Links, iPhone Universal Links)
           node site/build.mjs _site
           echo "${{ steps.sha.outputs.sha }}" > built.txt

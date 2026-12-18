@@ -1,5 +1,5 @@
 // Сборка сайта supermind.kz: страницы из content/<язык>/*.html → готовые HTML с мета-тегами,
-// разметкой schema.org, hreflang, а также sitemap.xml, robots.txt, llms.txt и llms-full.txt.
+// разметкой schema.org, hreflang (ru, en, kk, es), а также sitemap.xml, robots.txt, llms.txt и llms-full.txt.
 // Запуск: node build.mjs [папка-вывода]   (по умолчанию out/)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,15 +9,15 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'out'));
 const SITE = 'https://supermind.kz';
-const UPDATED = '2026-12-08'; // дата обновления страниц без своей даты
+const UPDATED = '2026-12-18'; // дата обновления страниц без своей даты
 const INDEXNOW_KEY = '5d0c2f8e9a7b41c6b3e1f4a2d8c6e9b7';
 // подтверждение прав в панелях поисковиков (на главных страницах)
 const VERIFY = [
   '<meta name="google-site-verification" content="b2UIPdANa8aP_6NxgoR37wvLkIjo7Ka_Bl5s3eqeteM">',
 ].join('\n');
-const LANGS = ['ru', 'en', 'kk'];
-const PREFIX = { ru: '', en: 'en/', kk: 'kk/' };
-const LOCALE = { ru: 'ru_RU', en: 'en_US', kk: 'kk_KZ' };
+const LANGS = ['ru', 'en', 'kk', 'es'];
+const PREFIX = { ru: '', en: 'en/', kk: 'kk/', es: 'es/' };
+const LOCALE = { ru: 'ru_RU', en: 'en_US', kk: 'kk_KZ', es: 'es_419' };
 
 const LINKS = {
   appStore: 'https://apps.apple.com/app/id6832500680',
@@ -29,7 +29,7 @@ const LINKS = {
   email: 'jarvis.soft.kz@gmail.com',
 };
 
-// Тексты оформления (шапка, подвал, кнопки) на трёх языках
+// Тексты оформления (шапка, подвал, кнопки) на четырёх языках
 const UI = {
   ru: {
     features: 'Возможности', download: 'Скачать', faq: 'Вопросы', faqTitle: 'Частые вопросы', guides: 'Статьи', open: 'Открыть',
@@ -72,6 +72,20 @@ const UI = {
     langName: 'Қазақша', shotsLabel: 'Қолданбаның скриншоттары', updated: 'Жаңартылды',
     notFound: ['Бет табылмады', 'Мұндай бет жоқ. Сілтеме ескірген болуы мүмкін.', 'Басты бетке'],
     shots: ['«Кофехана ашу» ой картасы', '«Бүгін» экраны: тапсырмалар, әдеттер және шығындар', '3 күндік күнтізбе', 'Әдет трекері: сериялар және «тастау» әдеттері', 'Сілтемелері бар жазба', 'Жеке қаржы: шоттар және санаттар бойынша шығындар', 'Басымдығы мен тегтері бар тапсырмалар', 'Эйзенхауэр матрицасы', 'Фондық дыбыстары бар помодоро таймері', '«Күнді жоспарлау» таңғы рәсімі: күн жүктемесі'],
+  },
+  es: {
+    features: 'Funciones', download: 'Descargar', faq: 'Preguntas', faqTitle: 'Preguntas frecuentes', guides: 'Guías', open: 'Abrir la app',
+    openWeb: 'Abrir en el navegador', home: 'Inicio',
+    store: { ios: ['Descárgala en el', 'App Store'], android: ['Disponible en', 'Google Play'], win: ['Descargar para', 'Windows'], web: ['Abrir la', 'versión web'] },
+    ctaTitle: 'Prueba SuperMind: es gratis',
+    ctaText: 'Sin anuncios ni suscripciones. Tus mapas, tareas y hábitos en todos tus dispositivos.',
+    product: 'Producto', get: 'Descargar', useful: 'Recursos', company: 'Empresa',
+    about: 'Acerca de SuperMind', press: 'Kit de prensa', support: 'Soporte', privacy: 'Privacidad', del: 'Eliminar la cuenta',
+    alternatives: 'Alternativas', allGuides: 'Todas las guías', readMore: 'Más información',
+    footer: 'JARVIS SOFT LLP · Shymkent, Kazajistán',
+    langName: 'Español', shotsLabel: 'Capturas de pantalla de la app', updated: 'Actualizado',
+    notFound: ['Página no encontrada', 'Esta página no existe. Es posible que el enlace esté desactualizado.', 'Ir al inicio'],
+    shots: ['Mapa mental “Apertura de una cafetería”', 'Pantalla Hoy: tareas, hábitos y gastos del día', 'Calendario de 3 días', 'Control de hábitos: rachas y hábitos para dejar', 'Una nota con enlaces', 'Finanzas personales: cuentas y gastos por categoría', 'Tareas con prioridades y etiquetas', 'Matriz de Eisenhower', 'Temporizador Pomodoro con sonidos de fondo', 'Ritual de la mañana “Planear el día”: la carga del día'],
   },
 };
 
@@ -133,10 +147,10 @@ function storeButtons(lang) {
   return `<div class="stores">${b('ios', LINKS.appStore, 1)}${b('android', LINKS.play, 1)}${b('win', LINKS.windows, 1)}${b('web', '/app/', 0)}</div>`;
 }
 
-// скриншоты приложения на языке страницы: ru — /img/iphone-N.webp, en и kk — /img/<lang>/iphone-N.webp
+// скриншоты приложения на языке страницы: ru — /img/iphone-N.webp, en и kk — /img/<lang>/iphone-N.webp, es — пока английские (/img/en/), испанских снимков нет
 // (снимает scripts/store-shots в репозитории приложения; 1 карта, 2 «Сегодня», 3 календарь, 4 привычки,
 // 5 заметки, 6 финансы, 7 задачи, 8 матрица Эйзенхауэра, 9 фокус, 10 ритуал «Спланировать день» — с 1.60)
-const shotSrc = (lang, n) => `/img/${lang === 'ru' ? '' : lang + '/'}iphone-${n}.webp`;
+const shotSrc = (lang, n) => `/img/${lang === 'ru' ? '' : (lang === 'es' ? 'en' : lang) + '/'}iphone-${n}.webp`;
 
 // лента на главной — в порядке магазинов: карта, ритуал, «Сегодня», привычки, задачи, фокус, финансы, заметки, матрица, календарь
 const SHOTS_ORDER = [1, 10, 2, 4, 7, 9, 6, 5, 8, 3];
@@ -230,13 +244,13 @@ function appNode(lang) {
     '@type': 'SoftwareApplication',
     '@id': `${SITE}/#app`,
     name: 'SuperMind',
-    alternateName: ['SuperMind: планер и карты', 'SuperMind: Mind Map & Planner', 'SuperMind: жоспар және карта', 'SuperMind: интеллект-карты', 'SuperMind: карты и задачи', 'SuperMind: Mind Maps & Tasks', 'SuperMind by JARVIS SOFT', 'SuperMind (supermind.kz)'],
+    alternateName: ['SuperMind: планер и карты', 'SuperMind: Mind Map & Planner', 'SuperMind: жоспар және карта', 'SuperMind: Agenda y mapas', 'SuperMind: интеллект-карты', 'SuperMind: карты и задачи', 'SuperMind: Mind Maps & Tasks', 'SuperMind by JARVIS SOFT', 'SuperMind (supermind.kz)'],
     url: `${SITE}/`,
     description: home.meta.description,
     applicationCategory: 'ProductivityApplication',
     applicationSubCategory: 'Mind mapping, task manager, daily planner, calendar, habit tracker, journal, notes, pomodoro timer, personal finance',
     operatingSystem: 'iOS 16.4+, iPadOS, Android 7.0+, Windows 10/11, Web browser',
-    inLanguage: ['ru', 'en', 'kk'],
+    inLanguage: LANGS,
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
     publisher: { '@id': 'https://jarvissoft.kz/#org' },
@@ -373,7 +387,7 @@ ${id === 'home' ? `${VERIFY}\n` : ''}
 <script type="application/ld+json">${jsonLd(page)}</script>
 </head>
 <body class="k-${meta.kind || 'page'}">
-<a class="skip" href="#main">${lang === 'en' ? 'Skip to content' : lang === 'kk' ? 'Мазмұнға өту' : 'К содержанию'}</a>
+<a class="skip" href="#main">${{ en: 'Skip to content', kk: 'Мазмұнға өту', es: 'Ir al contenido', ru: 'К содержанию' }[lang]}</a>
 <header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="${hrefOf(lang, 'home')}"><img src="/img/icon.svg" alt="" width="28" height="28">SuperMind</a>
@@ -448,6 +462,7 @@ write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 // llms.txt — короткая карта сайта для ИИ, llms-full.txt — все тексты
 const enHome = find('en', 'home') || find('ru', 'home');
 const ruHome = find('ru', 'home');
+const esHome = find('es', 'home');
 const facts = fs.readFileSync(path.join(ROOT, 'content', 'llms-intro.md'), 'utf8').trim();
 const list = (lang) => pages.filter((p) => p.lang === lang && p.id !== 'home')
   .sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99) || a.id.localeCompare(b.id))
@@ -465,6 +480,10 @@ ${list('ru')}
 ## Қазақша
 ${pages.filter((p) => p.lang === 'kk').map((p) => `- [${p.meta.h1}](${urlOf('kk', p.id)})`).join('\n')}
 
+## En español (América Latina)
+- [Inicio](${urlOf('es', 'home')}): ${esHome.meta.description}
+${list('es')}
+
 ## Optional
 - [Full text of the site for LLMs](${SITE}/llms-full.txt)
 - [Privacy policy](${SITE}/privacy.html)
@@ -473,7 +492,7 @@ ${pages.filter((p) => p.lang === 'kk').map((p) => `- [${p.meta.h1}](${urlOf('kk'
 `);
 
 const full = [facts, ''];
-for (const lang of ['en', 'ru', 'kk']) {
+for (const lang of ['en', 'ru', 'kk', 'es']) {
   for (const p of pages.filter((x) => x.lang === lang).sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99) || a.id.localeCompare(b.id))) {
     const faq = (p.meta.faq || []).map(([q, a]) => `Q: ${q}\nA: ${strip(a)}`).join('\n');
     full.push(`\n---\n# ${p.meta.h1}\nURL: ${urlOf(lang, p.id)}\n${p.meta.lead ? strip(p.meta.lead) + '\n' : ''}\n${strip(p.body.replace(/<!--@\w+(:\d)?-->/g, ''))}${faq ? '\n\n' + faq : ''}`);

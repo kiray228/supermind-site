@@ -1,6 +1,6 @@
 # supermind.kz
 
-Сайт SuperMind. Страницы собираются скриптом `build.mjs` из `content/<язык>/*.html` (ru — в корне, en — `/en/`, kk — `/kk/`): в каждом файле JSON-шапка в комментарии (title, description, h1, faq…) и HTML. Сборщик добавляет мета-теги, hreflang, разметку schema.org (компания, приложение, FAQ, хлебные крошки, статьи), а также `sitemap.xml`, `robots.txt` (открыт для поисковиков и ИИ-ботов), `llms.txt`, `llms-full.txt` и ключ IndexNow. Факты о продукте для текстов — `content/FACTS.md`; вступление для ИИ — `content/llms-intro.md`. Файлы подтверждения поисковиков — в `static/`.
+Сайт SuperMind. Страницы собираются скриптом `build.mjs` из `content/<язык>/*.html` (ru — в корне, en — `/en/`, kk — `/kk/`, es — `/es/`): в каждом файле JSON-шапка в комментарии (title, description, h1, faq…) и HTML. Сборщик добавляет мета-теги, hreflang, разметку schema.org (компания, приложение, FAQ, хлебные крошки, статьи), а также `sitemap.xml`, `robots.txt` (открыт для поисковиков и ИИ-ботов), `llms.txt`, `llms-full.txt` и ключ IndexNow. Факты о продукте для текстов — `content/FACTS.md`; вступление для ИИ — `content/llms-intro.md`. Файлы подтверждения поисковиков — в `static/`.
 
 Локально: `node build.mjs` → `out/`.
 
