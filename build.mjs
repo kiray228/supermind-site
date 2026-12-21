@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'out'));
 const SITE = 'https://supermind.kz';
-const UPDATED = '2026-12-18'; // дата обновления страниц без своей даты
+const UPDATED = '2026-12-21'; // дата обновления страниц без своей даты
 const INDEXNOW_KEY = '5d0c2f8e9a7b41c6b3e1f4a2d8c6e9b7';
 // подтверждение прав в панелях поисковиков (на главных страницах)
 const VERIFY = [
