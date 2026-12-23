@@ -85,7 +85,7 @@ const UI = {
     footer: 'JARVIS SOFT LLP · Shymkent, Kazajistán',
     langName: 'Español', shotsLabel: 'Capturas de pantalla de la app', updated: 'Actualizado',
     notFound: ['Página no encontrada', 'Esta página no existe. Es posible que el enlace esté desactualizado.', 'Ir al inicio'],
-    shots: ['Mapa mental “Apertura de una cafetería”', 'Pantalla Hoy: tareas, hábitos y gastos del día', 'Calendario de 3 días', 'Control de hábitos: rachas y hábitos para dejar', 'Una nota con enlaces', 'Finanzas personales: cuentas y gastos por categoría', 'Tareas con prioridades y etiquetas', 'Matriz de Eisenhower', 'Temporizador Pomodoro con sonidos de fondo', 'Ritual de la mañana “Planear el día”: la carga del día'],
+    shots: ['Mapa mental “Abrir mi cafetería”', 'Pantalla Hoy: tareas, hábitos y gastos del día', 'Calendario de 3 días', 'Control de hábitos: rachas y hábitos para dejar', 'Una nota con enlaces', 'Finanzas personales: cuentas y gastos por categoría', 'Tareas con prioridades y etiquetas', 'Matriz de Eisenhower', 'Temporizador Pomodoro con sonidos de fondo', 'Ritual de la mañana “Planear el día”: la carga del día'],
   },
 };
 
@@ -147,10 +147,10 @@ function storeButtons(lang) {
   return `<div class="stores">${b('ios', LINKS.appStore, 1)}${b('android', LINKS.play, 1)}${b('win', LINKS.windows, 1)}${b('web', '/app/', 0)}</div>`;
 }
 
-// скриншоты приложения на языке страницы: ru — /img/iphone-N.webp, en и kk — /img/<lang>/iphone-N.webp, es — пока английские (/img/en/), испанских снимков нет
+// скриншоты приложения на языке страницы: ru — /img/iphone-N.webp, остальные — /img/<lang>/iphone-N.webp
 // (снимает scripts/store-shots в репозитории приложения; 1 карта, 2 «Сегодня», 3 календарь, 4 привычки,
 // 5 заметки, 6 финансы, 7 задачи, 8 матрица Эйзенхауэра, 9 фокус, 10 ритуал «Спланировать день» — с 1.60)
-const shotSrc = (lang, n) => `/img/${lang === 'ru' ? '' : (lang === 'es' ? 'en' : lang) + '/'}iphone-${n}.webp`;
+const shotSrc = (lang, n) => `/img/${lang === 'ru' ? '' : lang + '/'}iphone-${n}.webp`;
 
 // лента на главной — в порядке магазинов: карта, ритуал, «Сегодня», привычки, задачи, фокус, финансы, заметки, матрица, календарь
 const SHOTS_ORDER = [1, 10, 2, 4, 7, 9, 6, 5, 8, 3];
