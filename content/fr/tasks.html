@@ -1,0 +1,83 @@
+<!--
+{
+  "title": "To do list avec rappels et agenda gratuit : SuperMind",
+  "description": "Gestionnaire de tâches gratuit : ajout rapide, répétitions, rappels façon alarme, calendrier, Kanban, matrice d’Eisenhower. Sans pub, sur tous vos appareils.",
+  "eyebrow": "Tâches · calendrier · agenda",
+  "h1": "Une to do list et un agenda qui comprennent vos phrases",
+  "lead": "Écrivez « Appeler maman demain à 18h30 » : la tâche et son rappel sont prêts. Répétitions, sous-tâches, Kanban, matrice d’Eisenhower et calendrier, gratuits et sans pub.",
+  "crumb": "Tâches et calendrier",
+  "kind": "feature",
+  "order": 2,
+  "card": { "icon": "✅", "title": "Tâches et calendrier", "text": "Ajout rapide, répétitions, rappels façon alarme, rituel quotidien, Kanban, matrice d’Eisenhower, calendrier." },
+  "faq": [
+    ["Comment fonctionne l’ajout rapide de tâches ?", "<p>Écrivez la tâche en langage courant : « Rapport vendredi à 10h !1 #travail ». SuperMind reconnaît la date (« aujourd’hui », « demain », « après-demain », un jour de la semaine), l’heure (« à 18h30 »), la répétition hebdomadaire (« chaque lundi »), la durée après une heure (« à 17h pendant 1 heure », « pendant 90 minutes »), la priorité (!1, !2, !3), le tag (#) et la liste (~). Les répétitions plus complexes, comme toutes les 2 semaines ou les jours ouvrés, se règlent dans le sélecteur de répétition.</p>"],
+    ["Recevrai-je des rappels quand l’app est fermée ?", "<p>Oui, dans les applications iPhone et Android. Ce sont des notifications classiques avec les boutons « Fait » et « Reporter ». Dans le navigateur, activez les notifications push dans les réglages.</p>"],
+    ["Qu’est-ce que le rappel « Sonner comme une alarme » ?", "<p>Pour les tâches importantes, activez « Sonner comme une alarme » dans la fenêtre de date de la tâche. Le rappel sonne fort et continue jusqu’à ce que vous touchiez « Fait » ou « Reporter ». Sur Android, c’est une vraie alarme : elle fonctionne app fermée et après un redémarrage.</p>"],
+    ["Puis-je envoyer mes tâches vers Google Agenda ou le calendrier de l’iPhone ?", "<p>Oui. Les tâches s’exportent dans un fichier .ics lisible par tout calendrier. Sur Android, iPhone et iPad (depuis la version 1.61), SuperMind peut aussi inscrire les tâches dans le calendrier du téléphone et afficher ses événements. Les événements ne quittent jamais votre appareil.</p>"],
+    ["Que sont « Planifier la journée » et « Clôturer la journée » ?", "<p>C’est le rituel quotidien de l’écran Aujourd’hui. Le matin, en deux minutes, triez les restes des jours passés, voyez la charge de la journée, fixez le plan de la semaine et une intention. Le soir : bilan, tâches non faites reportées à « Demain » ou « Sans date », habitudes, humeur et quelques lignes dans le journal. Le rituel se désactive dans les réglages.</p>"],
+    ["Y a-t-il une matrice d’Eisenhower ?", "<p>Oui, c’est une vue des tâches à part : quatre cases urgent / important, entre lesquelles vous faites glisser les tâches. Mode d’emploi dans <a href=\"~/guides/eisenhower-matrix/\">La matrice d’Eisenhower</a>.</p>"],
+    ["Puis-je ranger les tâches dans mon propre ordre ?", "<p>Oui, depuis la version 1.62 : dans le menu « ⋯ » de la liste → Trier → Manuelle. Faites glisser les tâches à la souris ou au doigt (maintenez, puis déplacez), ou utilisez « Monter » et « Descendre » dans le menu de la tâche. Les nouvelles tâches vont à la fin de la liste.</p>"],
+    ["Comment planifier ma semaine ?", "<p>Écrivez trois résultats clés dans le plan de la semaine sur l’écran Aujourd’hui, placez-les au calendrier et répartissez les autres tâches sur les jours en gardant de la marge. Pas à pas dans <a href=\"~/guides/weekly-planning/\">Comment planifier sa semaine</a>.</p>"]
+  ]
+}
+-->
+<section class="wrap row">
+  <div class="txt">
+    <h2>Ajout rapide : écrivez comme vous parlez</h2>
+    <p>Sur la ligne de la tâche, réglez tout d’un coup :</p>
+    <ul>
+      <li><b>« demain à 18h30 »</b>, « après-demain », « à 18h pendant 1 heure » — date, heure et durée ;</li>
+      <li><b>« chaque lundi »</b> — répétition hebdomadaire ; les autres (jours ouvrés, toutes les 2 semaines…) se règlent dans le sélecteur ;</li>
+      <li><b>!1, !2, !3</b> pour la priorité, <b>#maison</b> pour un tag, <b>~Travail</b> pour une liste.</li>
+    </ul>
+    <p>Exemple : <b>Sortir les poubelles chaque mardi à 20h #maison</b>. L’ajout rapide comprend les dates, heures et répétitions simples en français et en anglais. Les commandes vocales ne fonctionnent pour l’instant qu’en russe.</p>
+  </div>
+  <!--@shot:7-->
+</section>
+
+<section class="wrap section">
+  <h2>Tout pour garder vos tâches en ordre</h2>
+  <div class="grid">
+    <div class="card"><b>🔁 Toutes les répétitions</b><p>Chaque jour, les jours ouvrés, tous les N jours, semaines, mois ou années ; jusqu’à une date ou N fois ; « à partir de la date de réalisation ».</p></div>
+    <div class="card"><b>⏰ Rappels</b><p>Plusieurs rappels par tâche, rappels insistants et mode « Sonner comme une alarme » pour l’essentiel.</p></div>
+    <div class="card"><b>☑️ Sous-tâches</b><p>Une liste à cocher dans la tâche ; chaque élément peut devenir une tâche avec sa propre date.</p></div>
+    <div class="card"><b>🗂 Listes, tags, filtres</b><p>Aujourd’hui, Demain, 7 jours, Boîte de réception, Sans date, Des cartes, Terminées, et vos propres filtres.</p></div>
+    <div class="card"><b>🧭 Matrice d’Eisenhower</b><p>Urgent et important en quatre cases. Faites glisser les tâches de l’une à l’autre.</p></div>
+    <div class="card"><b>📋 Tableau Kanban</b><p>Colonnes et fiches avec échéances, étiquettes et listes à cocher. Les tâches des cartes y arrivent.</p></div>
+    <div class="card"><b>✋ Plusieurs tâches d’un coup</b><p>Sélectionnez-les : terminez, reportez, changez de liste ou de priorité en une seule action.</p></div>
+    <div class="card"><b>📄 Modèles</b><p>Enregistrez une tâche ou une liste comme modèle et recréez-en en un toucher.</p></div>
+    <div class="card"><b>↕️ Votre ordre</b><p>Depuis la 1.62 : Trier → Manuelle. Rangez les tâches à la souris ou au doigt, ou avec « Monter » et « Descendre » dans le menu de la tâche.</p></div>
+  </div>
+</section>
+
+<section class="wrap row flip">
+  <div class="txt">
+    <h2>Le calendrier et l’écran Aujourd’hui</h2>
+    <p>Le calendrier montre les tâches, les habitudes à heure fixe, les échéances d’objectifs et les notes du jour. Vues : mois, semaine, 3 jours, jour et liste. Faites glisser les tâches d’un jour ou d’une heure à l’autre.</p>
+    <p>L’écran Aujourd’hui réunit l’essentiel : le programme, les habitudes, les dépenses, un bouton de focus pour la tâche en cours et les tâches sans date. Le matin, un point vous présente la journée.</p>
+    <p>Vous préférez voir vos tâches dans un autre calendrier ? Exportez-les en .ics, ou activez sur Android, iPhone et iPad l’écriture dans le calendrier du téléphone.</p>
+  </div>
+  <!--@shot:3-->
+</section>
+
+<section class="wrap row">
+  <div class="txt">
+    <h2>Un rituel quotidien : le plan le matin, le bilan le soir</h2>
+    <ul>
+      <li><b>🌅 « Planifier la journée »</b> — le matin sur Aujourd’hui : reportez les restes à aujourd’hui, demain ou sans date, voyez la charge et notez une intention dans le journal.</li>
+      <li><b>🌙 « Clôturer la journée »</b> — le soir : ce qui est fait, les tâches restantes vers « Demain » ou « Sans date », habitudes, humeur et quelques lignes dans le journal.</li>
+      <li><b>⚖️ Quand la journée déborde</b>, Aujourd’hui vous prévient et propose « Alléger… » avec les tâches les moins importantes déjà choisies.</li>
+      <li><b>🎯 Plan de la semaine</b> — trois résultats clés d’ici dimanche, sur Aujourd’hui et dans la revue hebdomadaire.</li>
+    </ul>
+  </div>
+  <!--@shot:10-->
+</section>
+
+<section class="wrap section">
+  <h2>Les tâches sont reliées à tout le reste</h2>
+  <div class="grid">
+    <div class="card"><b>Depuis une carte mentale</b><p>Transformez un sujet en tâche : il apparaît dans votre liste et le calendrier. <a href="~/mind-map/">Les cartes mentales</a></p></div>
+    <div class="card"><b>Vers le focus</b><p>« Démarrer un focus » sur une tâche lance un Pomodoro qui mesure le temps passé. <a href="~/focus/">Le focus</a></p></div>
+    <div class="card"><b>Avec l’aide de l’IA</b><p>« IA : découper en sous-tâches » transforme une grosse tâche en étapes. <a href="~/ai/">L’assistant IA</a></p></div>
+  </div>
+</section>

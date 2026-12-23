@@ -1,0 +1,84 @@
+<!--
+{
+  "title": "Lista zadań z przypomnieniami i planer dnia – SuperMind",
+  "description": "Darmowa aplikacja do zadań i planer dnia: szybkie dodawanie, powtórki, przypomnienia jak budzik, kalendarz, kanban, macierz Eisenhowera. Bez reklam.",
+  "keywords": "lista zadań, planer dnia, aplikacja to do, kalendarz z przypomnieniami",
+  "eyebrow": "Zadania · kalendarz · planer dnia",
+  "h1": "Lista zadań i kalendarz, które rozumieją zwykłe zdania",
+  "lead": "Wpisz „Zadzwonić do mamy jutro o 18:30” — i zadanie z przypomnieniem gotowe. Powtórki, podzadania, kanban, macierz Eisenhowera i kalendarz — za darmo i bez reklam.",
+  "crumb": "Zadania i kalendarz",
+  "kind": "feature",
+  "order": 2,
+  "card": { "icon": "✅", "title": "Zadania i kalendarz", "text": "Szybkie dodawanie, powtórki, przypomnienia jak budzik, rytuał dnia, kanban, macierz Eisenhowera, kalendarz." },
+  "faq": [
+    ["Jak działa szybkie dodawanie zadań?", "<p>Napisz zadanie zwykłym zdaniem: „Raport w piątek o 10:00 !1 #praca”. SuperMind rozpozna datę („dziś”, „jutro”, „pojutrze”, dzień tygodnia), godzinę („o 18:30”), powtarzanie co tydzień („co poniedziałek”), czas trwania („przez 2 godziny”, „przez 90 minut”), priorytet (!1, !2, !3), etykietę (#) i listę (~). Bardziej złożone powtórki, np. co 2 tygodnie albo w dni robocze, ustawisz w oknie powtarzania.</p>"],
+    ["Czy przypomnienia przyjdą przy zamkniętej aplikacji?", "<p>W aplikacjach na iPhone’a i Androida tak. To zwykłe powiadomienia z przyciskami „Gotowe” i „Odłóż”. W przeglądarce włącz powiadomienia push w ustawieniach.</p>"],
+    ["Czym jest przypomnienie „Dzwoń jak budzik”?", "<p>Przy ważnym zadaniu włącz „Dzwoń jak budzik” w oknie daty. Przypomnienie dzwoni głośno, dopóki nie dotkniesz „Gotowe” lub „Odłóż”. Na Androidzie to prawdziwy budzik: działa przy zamkniętej aplikacji i po ponownym uruchomieniu telefonu.</p>"],
+    ["Czy przeniosę zadania do Kalendarza Google lub Kalendarza na iPhonie?", "<p>Tak. Zadania eksportują się do pliku .ics, który otworzy każda aplikacja kalendarza. Na Androidzie oraz na iPhonie i iPadzie (od wersji 1.61) SuperMind może też zapisywać zadania w kalendarzu telefonu i pokazywać jego wydarzenia. Wydarzenia nie opuszczają urządzenia.</p>"],
+    ["Co to jest „Zaplanuj dzień” i „Zamknij dzień”?", "<p>To rytuał dnia na ekranie Dziś. Rano w kilka minut ogarniasz zaległości, widzisz, jak pełny jest dzień, ustalasz plan tygodnia i intencję. Wieczorem: wyniki, niedokończone zadania na „Jutro” albo „Bez daty”, nawyki, nastrój i kilka zdań w dzienniku. Rytuał można wyłączyć w ustawieniach.</p>"],
+    ["Czy jest macierz Eisenhowera?", "<p>Tak, to osobny widok zadań: cztery ćwiartki pilne i ważne, między którymi przeciągasz zadania. Jak z niej korzystać, opisujemy w poradniku <a href=\"~/guides/eisenhower-matrix/\">Macierz Eisenhowera</a>.</p>"],
+    ["Czy mogę ułożyć zadania we własnej kolejności?", "<p>Tak, od wersji 1.62: w menu listy „⋯” → Sortowanie → Ręczna. Przeciągaj zadania myszą lub palcem (przytrzymaj i przesuń) albo użyj „W górę” i „W dół” w menu zadania. Nowe zadania trafiają na koniec listy.</p>"],
+    ["Jak zaplanować tydzień?", "<p>Zapisz trzy główne rezultaty w planie tygodnia na ekranie Dziś, wpisz je w kalendarz, a resztę zadań rozłóż na dni z zapasem. Krok po kroku w poradniku <a href=\"~/guides/weekly-planning/\">Jak zaplanować tydzień</a>.</p>"]
+  ]
+}
+-->
+<section class="wrap row">
+  <div class="txt">
+    <h2>Szybkie dodawanie: pisz tak, jak mówisz</h2>
+    <p>W jednym wierszu ustawisz wszystko naraz:</p>
+    <ul>
+      <li><b>„jutro o 18:30”</b>, „pojutrze”, „przez 2 godziny” — data, godzina i czas trwania;</li>
+      <li><b>„co poniedziałek”</b> — powtórka co tydzień; inne (dni robocze, co 2 tygodnie i więcej) ustawisz w oknie powtarzania;</li>
+      <li><b>!1, !2, !3</b> to priorytet, <b>#dom</b> — etykieta, <b>~Praca</b> — lista.</li>
+    </ul>
+    <p>Przykład: <b>Trening co poniedziałek o 18:00 #sport</b>. Szybkie dodawanie rozumie proste daty, godziny i powtórki po polsku i po angielsku. Polecenia głosowe na razie działają tylko po rosyjsku.</p>
+  </div>
+  <!--@shot:7-->
+</section>
+
+<section class="wrap section">
+  <h2>Wszystko, żeby zadania były pod kontrolą</h2>
+  <div class="grid">
+    <div class="card"><b>🔁 Dowolne powtórki</b><p>Codziennie, w dni robocze, co N dni, tygodni, miesięcy lub lat; do wybranej daty albo N razy; „Licz od daty ukończenia”.</p></div>
+    <div class="card"><b>⏰ Przypomnienia</b><p>Kilka przypomnień do jednego zadania, natarczywe przypomnienia i „Dzwoń jak budzik” dla tego, co ważne.</p></div>
+    <div class="card"><b>☑️ Podzadania</b><p>Lista kontrolna w zadaniu; każdy punkt można zamienić w osobne zadanie z własną datą.</p></div>
+    <div class="card"><b>🗂 Listy, etykiety, filtry</b><p>Dziś, Jutro, 7 dni, Skrzynka, Bez daty, Z map, Ukończone — i własne filtry.</p></div>
+    <div class="card"><b>🧭 Macierz Eisenhowera</b><p>Pilne i ważne w czterech ćwiartkach. Przeciągaj zadania między nimi.</p></div>
+    <div class="card"><b>📋 Tablica kanban</b><p>Kolumny i karty z terminami, etykietami i listami kontrolnymi. Zadania z map trafiają na tablicę.</p></div>
+    <div class="card"><b>✋ Wiele zadań naraz</b><p>Zaznacz kilka — ukończ, przełóż, zmień listę lub priorytet jednym ruchem.</p></div>
+    <div class="card"><b>📄 Szablony</b><p>Zapisz zadanie lub listę kontrolną jako szablon i twórz podobne jednym dotknięciem.</p></div>
+    <div class="card"><b>↕️ Własna kolejność</b><p>Od 1.62: Sortowanie → Ręczna — ułóż zadania myszą lub palcem, a w menu zadania znajdziesz „W górę” i „W dół”.</p></div>
+  </div>
+</section>
+
+<section class="wrap row flip">
+  <div class="txt">
+    <h2>Kalendarz i ekran Dziś</h2>
+    <p>Kalendarz pokazuje zadania, nawyki z godziną, terminy celów i notatki dnia. Widoki: miesiąc, tydzień, 3 dni, dzień i lista. Zadania przeciągasz między dniami i godzinami.</p>
+    <p>Ekran Dziś zbiera to, co ważne: plan dnia, nawyki, wydatki, przycisk skupienia dla bieżącego zadania i zadania bez daty. Poranny briefing przynosi plan na dzień.</p>
+    <p>Chcesz widzieć zadania w innym kalendarzu? Wyeksportuj je do .ics albo na Androidzie, iPhonie i iPadzie włącz zapis do kalendarza telefonu.</p>
+  </div>
+  <!--@shot:3-->
+</section>
+
+<section class="wrap row">
+  <div class="txt">
+    <h2>Rytuał dnia: rano plan, wieczorem podsumowanie</h2>
+    <ul>
+      <li><b>🌅 „Zaplanuj dzień”</b> — rano na ekranie Dziś: przenieś zaległości na dziś, jutro albo bez daty, sprawdź obciążenie dnia i zapisz intencję w dzienniku.</li>
+      <li><b>🌙 „Zamknij dzień”</b> — wieczorem: co się udało, niedokończone zadania na „Jutro” lub „Bez daty”, nawyki, nastrój i kilka zdań w dzienniku.</li>
+      <li><b>⚖️ Gdy dzień się nie domyka</b>, ekran Dziś ostrzega i proponuje „Odciąż…” z już zaznaczonymi mniej ważnymi zadaniami.</li>
+      <li><b>🎯 Plan tygodnia</b> — trzy główne rezultaty do niedzieli, na ekranie Dziś i w przeglądzie tygodnia.</li>
+    </ul>
+  </div>
+  <!--@shot:10-->
+</section>
+
+<section class="wrap section">
+  <h2>Zadania połączone ze wszystkim innym</h2>
+  <div class="grid">
+    <div class="card"><b>Z mapy myśli</b><p>Zrób z tematu zadanie — pojawi się na liście i w kalendarzu. <a href="~/mind-map/">O mapach myśli</a></p></div>
+    <div class="card"><b>Do skupienia</b><p>„Zacznij skupienie” przy zadaniu uruchamia Pomodoro, które liczy Twój czas. <a href="~/focus/">O skupieniu</a></p></div>
+    <div class="card"><b>Z pomocą AI</b><p>„AI: podziel na podzadania” zamienia duże zadanie w plan kroków. <a href="~/ai/">O asystencie AI</a></p></div>
+  </div>
+</section>

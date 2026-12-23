@@ -1,0 +1,62 @@
+<!--
+{
+  "title": "App quản lý chi tiêu cá nhân miễn phí – SuperMind",
+  "description": "App quản lý thu chi miễn phí: tài khoản, ngân sách, nợ, gói đăng ký, nhiều loại tiền (VND, USD, EUR), phân tích, nhập sao kê CSV. Không quảng cáo.",
+  "eyebrow": "Tiền bạc · ngân sách · chi tiêu",
+  "h1": "App quản lý chi tiêu cá nhân: đơn giản và miễn phí",
+  "lead": "Ghi khoản chi trong một giây bằng nút “+ khoản chi”. Tài khoản nhiều loại tiền, ngân sách, nợ và gói đăng ký — không quảng cáo, không gói trả phí.",
+  "crumb": "Tài chính cá nhân",
+  "kind": "feature",
+  "order": 4,
+  "card": { "icon": "💰", "title": "Tài chính cá nhân", "text": "Tài khoản, thu chi, ngân sách, nợ, gói đăng ký, tiền tệ và phân tích." },
+  "faq": [
+    ["Theo dõi tiền bằng nhiều loại tiền tệ được không?", "<p>Được. Chọn tiền tệ chính — tiền đồng, đô la, euro, tenge, rúp, peso Mexico, Argentina và các peso Mỹ Latinh khác, hoặc loại khác. Mỗi tài khoản có thể dùng một loại tiền, tỷ giá tự cập nhật mỗi ngày một lần, tổng số tính theo tiền tệ chính.</p>"],
+    ["Nhập sao kê ngân hàng được không?", "<p>Được, từ tệp CSV: chọn các cột ngày, số tiền và nội dung. Giao dịch trùng trong tài khoản được bỏ qua, và có thể hoàn tác lần nhập. Các định dạng sao kê khác chưa được hỗ trợ.</p>"],
+    ["Ghi chi tiêu thế nào cho nhanh?", "<p>Dùng nút “+ khoản chi” trên màn hình Hôm nay hoặc trên tiện ích. Ghi chi tiêu bằng giọng nói hiện chỉ hoạt động bằng tiếng Nga.</p>"],
+    ["Sắp hết ngân sách thì ứng dụng có báo không?", "<p>Có. Khi chi đến 80% ngân sách, bạn nhận thông báo kèm số tiền còn tiêu được mỗi ngày, và dòng ngân sách được tô nổi bật. Cảnh báo đến mỗi tháng một lần.</p>"],
+    ["Người khác có xem được tài chính của tôi không?", "<p>Không. Dữ liệu lưu trên thiết bị và trong tài khoản của bạn. Không quảng cáo, không trình theo dõi. Có thể đặt mật mã hoặc Face ID. Trợ lý AI được thấy gì là do bạn chọn trong cài đặt.</p>"],
+    ["SuperMind có hợp để quản lý chi tiêu gia đình không?", "<p>Có, để ghi các khoản chi chung, đặt ngân sách theo danh mục và theo dõi nợ. Hiện nhiều người chưa dùng chung một sổ được — nên ghi trên một tài khoản. Mẹo hay xem ở bài <a href=\"~/guides/personal-budget/\">Cách lập ngân sách</a>.</p>"]
+  ]
+}
+-->
+<section class="wrap row">
+  <div class="txt">
+    <h2>Toàn cảnh tiền bạc trên một màn hình</h2>
+    <ul>
+      <li><b>Tài khoản:</b> tiền mặt, thẻ ngân hàng, tiết kiệm — bằng bất kỳ loại tiền nào.</li>
+      <li><b>Thu chi</b> theo danh mục; một lần mua có thể chia ra nhiều danh mục.</li>
+      <li><b>Phân tích:</b> biểu đồ vòng chi theo danh mục trong tuần, tháng và năm; từ bản 1.62, vòng “Cả hai” hiện thu và chi cùng tổng ở giữa.</li>
+      <li><b>Tiền trên Hôm nay</b> (từ bản 1.62): số tiền đang có, thu và chi trong tháng, ngân sách còn lại mỗi ngày.</li>
+      <li><b>Ngân sách:</b> hạn mức theo danh mục và phần còn lại trong tháng; đến 80% có cảnh báo kèm số còn tiêu được mỗi ngày.</li>
+      <li><b>Nợ:</b> “Tôi nợ” và “Người nợ tôi”.</li>
+      <li><b>Gói đăng ký và khoản thanh toán định kỳ</b>, kể cả thu nhập định kỳ. Ứng dụng chỉ ra khoản chi giống gói đăng ký.</li>
+    </ul>
+  </div>
+  <!--@shot:6-->
+</section>
+
+<section class="wrap section">
+  <h2>Ghi chi tiêu thật dễ</h2>
+  <div class="grid">
+    <div class="card"><b>➕ “+ khoản chi” ngay màn hình chính</b><p>Nút trên Hôm nay và trên tiện ích điện thoại — vài chạm là xong.</p></div>
+    <div class="card"><b>🎤 Bằng giọng nói</b><p>Ghi chi tiêu bằng giọng hiện chỉ hoạt động bằng tiếng Nga.</p></div>
+    <div class="card"><b>📥 Nhập sao kê</b><p>Tải tệp CSV từ ngân hàng — giao dịch trùng tự được bỏ qua.</p></div>
+    <div class="card"><b>💱 Ngoại tệ</b><p>Khoản chi bằng đô la từ tài khoản tiền đồng được quy đổi theo tỷ giá.</p></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Giữ ngân sách trong tầm kiểm soát</h2>
+  <div class="grid two">
+    <div class="card"><b>⚠️ Cảnh báo ở mức 80%</b><p>Khi sắp chạm hạn mức, thông báo cho biết bạn còn tiêu được bao nhiêu mỗi ngày đến cuối tháng.</p></div>
+    <div class="card"><b>🔍 “Có vẻ là gói đăng ký”</b><p>SuperMind tìm ra khoản chi lặp lại giống gói đăng ký: thêm vào mục gói đăng ký hoặc ẩn bằng “Không phải gói đăng ký”.</p></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Tiền bạc gắn với mục tiêu</h2>
+  <div class="grid two">
+    <div class="card"><b>Heo đất cho một mục tiêu</b><p>Mục tiêu như “Du lịch Tết — 20 triệu ₫” tính tiến độ theo số dư tài khoản, nút “Nạp tiền” chuyển tiền vào. <a href="~/goals/">Về mục tiêu</a></p></div>
+    <div class="card"><b>AI xem lại chi tiêu</b><p>Hỏi trợ lý tháng này tiền đi đâu và có thể bớt ở đâu. <a href="~/ai/">Về trợ lý AI</a></p></div>
+  </div>
+</section>

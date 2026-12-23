@@ -1,0 +1,67 @@
+{
+  "features": "Funkcje",
+  "download": "Pobierz",
+  "faq": "FAQ",
+  "faqTitle": "Najczęstsze pytania",
+  "guides": "Poradniki",
+  "open": "Otwórz",
+  "openWeb": "Otwórz w przeglądarce",
+  "home": "Strona główna",
+  "store": {
+    "ios": [
+      "Pobierz z",
+      "App Store"
+    ],
+    "android": [
+      "Pobierz z",
+      "Google Play"
+    ],
+    "win": [
+      "Pobierz na",
+      "Windows"
+    ],
+    "web": [
+      "Otwórz",
+      "w przeglądarce"
+    ]
+  },
+  "ctaTitle": "Wypróbuj SuperMind — za darmo",
+  "ctaText": "Bez reklam i subskrypcji. Twoje mapy, zadania i nawyki na każdym urządzeniu.",
+  "product": "Produkt",
+  "get": "Pobierz",
+  "useful": "Materiały",
+  "company": "Firma",
+  "about": "O SuperMind",
+  "press": "Dla prasy",
+  "support": "Pomoc",
+  "privacy": "Prywatność",
+  "del": "Usuń konto",
+  "alternatives": "Alternatywy",
+  "allGuides": "Wszystkie poradniki",
+  "readMore": "Dowiedz się więcej",
+  "footer": "JARVIS SOFT LLP · Szymkent, Kazachstan",
+  "langName": "Polski",
+  "shotsLabel": "Zrzuty ekranu aplikacji",
+  "updated": "Aktualizacja",
+  "skip": "Przejdź do treści",
+  "language": "Język",
+  "soon": "Interfejs po polsku jest już w wersji przeglądarkowej, a na iPhonie i Androidzie pojawi się w wersji 1.63.",
+  "notFound": [
+    "Nie znaleziono strony",
+    "Taka strona nie istnieje. Link może być nieaktualny.",
+    "Przejdź na stronę główną"
+  ],
+  "shots": [
+    "Mapa myśli „Otwarcie kawiarni”",
+    "Ekran Dziś: zadania, nawyki i wydatki",
+    "Kalendarz w widoku 3 dni",
+    "Tracker nawyków: serie i nawyki do rzucenia",
+    "Notatka z linkami",
+    "Finanse osobiste: konta i wydatki według kategorii",
+    "Zadania z priorytetami i etykietami",
+    "Macierz Eisenhowera",
+    "Timer Pomodoro z dźwiękami w tle",
+    "Poranny rytuał „Zaplanuj dzień”: obciążenie dnia"
+  ],
+  "storeName": "SuperMind: planer i mapy myśli"
+}

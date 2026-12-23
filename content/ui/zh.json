@@ -1,0 +1,67 @@
+{
+  "features": "功能",
+  "download": "下载",
+  "faq": "常见问题",
+  "faqTitle": "常见问题解答",
+  "guides": "使用指南",
+  "open": "打开应用",
+  "openWeb": "在浏览器中打开",
+  "home": "首页",
+  "store": {
+    "ios": [
+      "下载于",
+      "App Store"
+    ],
+    "android": [
+      "前往下载",
+      "Google Play"
+    ],
+    "win": [
+      "下载",
+      "Windows 版"
+    ],
+    "web": [
+      "打开",
+      "网页版"
+    ]
+  },
+  "ctaTitle": "试试 SuperMind，完全免费",
+  "ctaText": "没有广告，没有订阅。导图、任务和习惯在每台设备上随时可用。",
+  "product": "产品",
+  "get": "下载",
+  "useful": "资源",
+  "company": "公司",
+  "about": "关于 SuperMind",
+  "press": "媒体资料",
+  "support": "客服支持",
+  "privacy": "隐私政策",
+  "del": "删除账户",
+  "alternatives": "替代方案",
+  "allGuides": "全部指南",
+  "readMore": "了解更多",
+  "footer": "JARVIS SOFT LLP · 哈萨克斯坦奇姆肯特",
+  "langName": "简体中文",
+  "shotsLabel": "应用截图",
+  "updated": "更新于",
+  "skip": "跳到正文",
+  "language": "语言",
+  "soon": "简体中文界面已在网页版上线；iPhone 和 Android 版将随 1.63 版本推出。",
+  "notFound": [
+    "页面未找到",
+    "这个页面不存在，链接可能已经过期。",
+    "返回首页"
+  ],
+  "shots": [
+    "思维导图“咖啡店开业计划”",
+    "“今天”页面：任务、习惯和支出",
+    "3 天日历视图",
+    "习惯打卡：连续记录和戒除习惯",
+    "带链接的笔记",
+    "个人财务：账户和分类支出",
+    "带优先级和标签的任务",
+    "艾森豪威尔矩阵",
+    "带背景音的番茄钟",
+    "晨间仪式“规划今天”：当日负荷"
+  ],
+  "storeName": "SuperMind: 日程与思维导图"
+}

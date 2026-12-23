@@ -1,0 +1,67 @@
+{
+  "features": "Funzioni",
+  "download": "Scarica",
+  "faq": "FAQ",
+  "faqTitle": "Domande frequenti",
+  "guides": "Guide",
+  "open": "Apri l’app",
+  "openWeb": "Apri nel browser",
+  "home": "Home",
+  "store": {
+    "ios": [
+      "Scarica su",
+      "App Store"
+    ],
+    "android": [
+      "Disponibile su",
+      "Google Play"
+    ],
+    "win": [
+      "Scarica per",
+      "Windows"
+    ],
+    "web": [
+      "Apri la",
+      "web app"
+    ]
+  },
+  "ctaTitle": "Prova SuperMind: è gratis",
+  "ctaText": "Niente pubblicità né abbonamenti. Le tue mappe, attività e abitudini su ogni dispositivo.",
+  "product": "Prodotto",
+  "get": "Scarica",
+  "useful": "Risorse",
+  "company": "Azienda",
+  "about": "Chi è SuperMind",
+  "press": "Press kit",
+  "support": "Assistenza",
+  "privacy": "Privacy",
+  "del": "Elimina account",
+  "alternatives": "Alternative",
+  "allGuides": "Tutte le guide",
+  "readMore": "Scopri di più",
+  "footer": "JARVIS SOFT LLP · Shymkent, Kazakistan",
+  "langName": "Italiano",
+  "shotsLabel": "Schermate dell’app",
+  "updated": "Aggiornato",
+  "skip": "Vai al contenuto",
+  "language": "Lingua",
+  "soon": "L’interfaccia in italiano è già disponibile nella versione web; su iPhone e Android arriva con la versione 1.63.",
+  "notFound": [
+    "Pagina non trovata",
+    "Questa pagina non esiste. Il link potrebbe non essere più valido.",
+    "Vai alla home"
+  ],
+  "shots": [
+    "Mappa mentale “Apertura caffetteria”",
+    "Schermata Oggi: attività, abitudini e spese",
+    "Calendario a 3 giorni",
+    "Habit tracker: serie e abitudini da smettere",
+    "Una nota con link",
+    "Finanze personali: conti e spese per categoria",
+    "Attività con priorità ed etichette",
+    "Matrice di Eisenhower",
+    "Timer Pomodoro con suoni di sottofondo",
+    "Rituale del mattino “Pianifica la giornata”: il carico del giorno"
+  ],
+  "storeName": "SuperMind: Planner e Mappe"
+}

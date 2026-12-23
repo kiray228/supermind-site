@@ -1,0 +1,67 @@
+{
+  "features": "기능",
+  "download": "다운로드",
+  "faq": "FAQ",
+  "faqTitle": "자주 묻는 질문",
+  "guides": "가이드",
+  "open": "앱 열기",
+  "openWeb": "브라우저에서 열기",
+  "home": "홈",
+  "store": {
+    "ios": [
+      "다운로드는",
+      "App Store"
+    ],
+    "android": [
+      "지금 받기",
+      "Google Play"
+    ],
+    "win": [
+      "다운로드",
+      "Windows"
+    ],
+    "web": [
+      "바로 열기",
+      "웹 앱"
+    ]
+  },
+  "ctaTitle": "SuperMind를 무료로 써 보세요",
+  "ctaText": "광고도 구독도 없어요. 맵, 할 일, 습관을 모든 기기에서.",
+  "product": "제품",
+  "get": "다운로드",
+  "useful": "자료",
+  "company": "회사",
+  "about": "SuperMind 소개",
+  "press": "보도 자료",
+  "support": "고객지원",
+  "privacy": "개인정보 처리방침",
+  "del": "계정 삭제",
+  "alternatives": "대체 앱 비교",
+  "allGuides": "모든 가이드",
+  "readMore": "더 알아보기",
+  "footer": "JARVIS SOFT LLP · 카자흐스탄 심켄트",
+  "langName": "한국어",
+  "shotsLabel": "앱 스크린샷",
+  "updated": "업데이트",
+  "skip": "본문 바로가기",
+  "language": "언어",
+  "soon": "한국어 화면은 이미 웹 버전에 적용됐고, iPhone과 Android에는 1.63 버전부터 제공돼요.",
+  "notFound": [
+    "페이지를 찾을 수 없어요",
+    "없는 페이지예요. 링크가 오래됐을 수 있어요.",
+    "홈으로 가기"
+  ],
+  "shots": [
+    "마인드맵 ‘카페 창업 준비’",
+    "오늘 화면: 할 일, 습관, 지출",
+    "3일 캘린더",
+    "습관 트래커: 연속 기록과 끊는 습관",
+    "링크가 있는 노트",
+    "가계부: 계좌와 카테고리별 지출",
+    "우선순위와 태그가 있는 할 일",
+    "아이젠하워 매트릭스",
+    "배경 소리가 있는 뽀모도로 타이머",
+    "아침 루틴 ‘하루 계획’: 오늘의 부담"
+  ],
+  "storeName": "SuperMind: 마인드맵·플래너"
+}

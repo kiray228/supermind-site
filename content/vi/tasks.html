@@ -1,0 +1,83 @@
+<!--
+{
+  "title": "App To-do list, nhắc việc và lịch công việc – SuperMind",
+  "description": "App quản lý công việc miễn phí: nhập nhanh, việc lặp lại, nhắc như báo thức, lịch, Kanban, ma trận Eisenhower. Không quảng cáo, dùng trên mọi thiết bị.",
+  "eyebrow": "Công việc · lịch · kế hoạch ngày",
+  "h1": "App to-do list và lịch hiểu được câu bạn gõ",
+  "lead": "Gõ “Gọi cho mẹ ngày mai lúc 18:30” là có ngay công việc kèm lời nhắc. Lặp lại, việc con, Kanban, ma trận Eisenhower và lịch — miễn phí, không quảng cáo.",
+  "crumb": "Công việc và lịch",
+  "kind": "feature",
+  "order": 2,
+  "card": { "icon": "✅", "title": "Công việc và lịch", "text": "Nhập nhanh, lặp lại, nhắc như báo thức, nghi thức hằng ngày, Kanban, ma trận Eisenhower, lịch." },
+  "faq": [
+    ["Nhập công việc nhanh hoạt động ra sao?", "<p>Gõ công việc bằng câu bình thường: “Báo cáo thứ sáu lúc 10:00 !1 #congviec”. SuperMind nhận ra ngày (“hôm nay”, “ngày mai”, “ngày kia”, tên thứ trong tuần), giờ (“lúc 18:30”), lặp hằng tuần (“mỗi thứ hai”), thời lượng khi có kèm giờ (“lúc 19:00 trong 1 giờ”), ưu tiên (!1, !2, !3), thẻ (#) và danh sách (~). Kiểu lặp phức tạp hơn, như 2 tuần một lần hay ngày làm việc, đặt trong khung chọn lặp lại.</p>"],
+    ["Đóng ứng dụng rồi có còn nhận lời nhắc không?", "<p>Với ứng dụng iPhone và Android thì có. Đó là thông báo thông thường, có nút “Đã xong” và “Hoãn lại”. Trên trình duyệt, hãy bật thông báo đẩy trong cài đặt.</p>"],
+    ["“Đổ chuông như báo thức” là gì?", "<p>Với việc quan trọng, bật “Đổ chuông như báo thức” trong khung chọn ngày của công việc. Lời nhắc reo to và reo mãi cho đến khi bạn chạm “Đã xong” hoặc “Hoãn lại”. Trên Android đây là báo thức thật: vẫn chạy khi đóng ứng dụng và sau khi khởi động lại máy.</p>"],
+    ["Đưa công việc sang Google Calendar hay Lịch iPhone được không?", "<p>Được. Công việc xuất ra tệp .ics mà ứng dụng lịch nào cũng mở được. Trên Android, iPhone và iPad (từ bản 1.61), SuperMind còn ghi công việc vào lịch điện thoại và hiện sự kiện trong lịch đó. Sự kiện không rời khỏi thiết bị của bạn.</p>"],
+    ["“Lên kế hoạch ngày” và “Khép lại ngày” là gì?", "<p>Đó là nghi thức hằng ngày trên màn hình Hôm nay. Buổi sáng, dành vài phút xử lý việc tồn từ hôm trước, xem hôm nay bận đến đâu, đặt kế hoạch tuần và ý định. Buổi tối: xem kết quả, dời việc chưa xong sang “Ngày mai” hoặc “Không ngày”, đánh dấu thói quen, tâm trạng và viết vài dòng nhật ký. Có thể tắt nghi thức này trong cài đặt.</p>"],
+    ["Có ma trận Eisenhower không?", "<p>Có, đó là một chế độ xem công việc riêng: bốn ô khẩn cấp / quan trọng, kéo thả công việc giữa các ô. Cách dùng xem ở bài <a href=\"~/guides/eisenhower-matrix/\">Ma trận Eisenhower</a>.</p>"],
+    ["Tôi tự sắp thứ tự công việc được không?", "<p>Được, từ bản 1.62: trong menu danh sách “⋯” → Sắp xếp → Thủ công. Kéo công việc bằng chuột hoặc ngón tay (chạm giữ rồi di chuyển), hoặc dùng “Lên” và “Xuống” trong menu công việc. Việc mới nằm ở cuối danh sách.</p>"],
+    ["Lập kế hoạch tuần như thế nào?", "<p>Viết ba kết quả chính vào kế hoạch tuần trên màn hình Hôm nay, đưa chúng vào lịch rồi chia các việc còn lại ra các ngày, chừa khoảng dự phòng. Từng bước xem ở bài <a href=\"~/guides/weekly-planning/\">Cách lập kế hoạch tuần</a>.</p>"]
+  ]
+}
+-->
+<section class="wrap row">
+  <div class="txt">
+    <h2>Nhập nhanh: gõ như bạn nói</h2>
+    <p>Ngay trên dòng nhập công việc, bạn đặt được mọi thứ cùng lúc:</p>
+    <ul>
+      <li><b>“ngày mai lúc 18:30”</b>, “ngày kia”, “lúc 19:00 trong 1 giờ” — ngày, giờ và thời lượng;</li>
+      <li><b>“mỗi thứ hai”</b> — lặp hằng tuần; kiểu lặp khác (ngày làm việc, 2 tuần một lần…) đặt trong khung chọn lặp lại;</li>
+      <li><b>!1, !2, !3</b> cho mức ưu tiên, <b>#nha</b> cho thẻ, <b>~Quán</b> cho danh sách.</li>
+    </ul>
+    <p>Ví dụ: <b>Tập gym mỗi thứ hai lúc 18:30 #thethao</b>. Nhập nhanh hiểu ngày, giờ và kiểu lặp đơn giản bằng tiếng Việt và tiếng Anh. Lệnh giọng nói hiện chỉ hoạt động bằng tiếng Nga.</p>
+  </div>
+  <!--@shot:7-->
+</section>
+
+<section class="wrap section">
+  <h2>Mọi thứ để quản lý công việc gọn gàng</h2>
+  <div class="grid">
+    <div class="card"><b>🔁 Lặp lại linh hoạt</b><p>Hằng ngày, ngày làm việc, mỗi N ngày, tuần, tháng hoặc năm; đến một ngày hay N lần; “Tính từ ngày hoàn thành”.</p></div>
+    <div class="card"><b>⏰ Lời nhắc</b><p>Nhiều lời nhắc cho một việc, nhắc dai dẳng và chế độ “Đổ chuông như báo thức” cho việc quan trọng.</p></div>
+    <div class="card"><b>☑️ Việc con</b><p>Danh sách kiểm trong công việc; mục nào cũng tách thành công việc riêng có ngày được.</p></div>
+    <div class="card"><b>🗂 Danh sách, thẻ, bộ lọc</b><p>Hôm nay, Ngày mai, 7 ngày, Hộp đến, Không ngày, Từ sơ đồ, Đã xong — và bộ lọc của riêng bạn.</p></div>
+    <div class="card"><b>🧭 Ma trận Eisenhower</b><p>Khẩn cấp và quan trọng trong bốn ô. Kéo công việc qua lại giữa các ô.</p></div>
+    <div class="card"><b>📋 Bảng Kanban</b><p>Cột và thẻ có hạn, nhãn và danh sách kiểm. Công việc từ sơ đồ cũng vào bảng.</p></div>
+    <div class="card"><b>✋ Xử lý nhiều việc một lúc</b><p>Chọn nhiều công việc rồi hoàn thành, dời lịch, đổi danh sách hay ưu tiên chỉ bằng một thao tác.</p></div>
+    <div class="card"><b>📄 Mẫu</b><p>Lưu công việc hoặc danh sách kiểm thành mẫu, lần sau tạo lại chỉ một chạm.</p></div>
+    <div class="card"><b>↕️ Thứ tự của riêng bạn</b><p>Từ bản 1.62: Sắp xếp → Thủ công — kéo công việc theo ý bạn bằng chuột hoặc ngón tay, hoặc dùng “Lên”, “Xuống” trong menu công việc.</p></div>
+  </div>
+</section>
+
+<section class="wrap row flip">
+  <div class="txt">
+    <h2>Lịch và màn hình Hôm nay</h2>
+    <p>Lịch hiện công việc, thói quen có giờ, hạn mục tiêu và ghi chú ngày. Xem theo tháng, tuần, 3 ngày, ngày hoặc danh sách. Kéo công việc sang ngày và giờ khác.</p>
+    <p>Màn hình Hôm nay gom những thứ quan trọng: kế hoạch trong ngày, thói quen, chi tiêu, nút tập trung cho việc đang làm và các việc không ngày. Buổi sáng có bản tóm tắt kế hoạch ngày.</p>
+    <p>Muốn xem công việc trong lịch khác? Xuất ra .ics, hoặc trên Android, iPhone và iPad bật ghi vào lịch điện thoại.</p>
+  </div>
+  <!--@shot:3-->
+</section>
+
+<section class="wrap row">
+  <div class="txt">
+    <h2>Nghi thức hằng ngày: sáng lên kế hoạch, tối tổng kết</h2>
+    <ul>
+      <li><b>🌅 “Lên kế hoạch ngày”</b> — buổi sáng trên Hôm nay: dời việc tồn sang hôm nay, ngày mai hoặc không ngày, xem độ bận và ghi ý định vào nhật ký.</li>
+      <li><b>🌙 “Khép lại ngày”</b> — buổi tối: việc đã làm được, việc chưa xong chuyển sang “Ngày mai” hoặc “Không ngày”, thói quen, tâm trạng và vài dòng nhật ký.</li>
+      <li><b>⚖️ Khi một ngày không đủ chỗ</b>, Hôm nay sẽ cảnh báo và đề xuất “Giảm tải…”, chọn sẵn những việc ít quan trọng để dời.</li>
+      <li><b>🎯 Kế hoạch tuần</b> — ba kết quả chính trước Chủ Nhật, có trên Hôm nay và trong tổng kết tuần.</li>
+    </ul>
+  </div>
+  <!--@shot:10-->
+</section>
+
+<section class="wrap section">
+  <h2>Công việc gắn kết với mọi thứ khác</h2>
+  <div class="grid">
+    <div class="card"><b>Từ sơ đồ tư duy</b><p>Đánh dấu chủ đề là công việc — nó hiện trong danh sách và lịch. <a href="~/mind-map/">Về sơ đồ tư duy</a></p></div>
+    <div class="card"><b>Vào phiên tập trung</b><p>“Bắt đầu tập trung” trên công việc sẽ chạy pomodoro và tính thời gian cho việc đó. <a href="~/focus/">Về tập trung</a></p></div>
+    <div class="card"><b>Có AI giúp</b><p>“AI: chia thành việc con” biến việc lớn thành kế hoạch từng bước. <a href="~/ai/">Về trợ lý AI</a></p></div>
+  </div>
+</section>

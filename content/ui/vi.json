@@ -1,0 +1,67 @@
+{
+  "features": "Tính năng",
+  "download": "Tải về",
+  "faq": "Hỏi đáp",
+  "faqTitle": "Câu hỏi thường gặp",
+  "guides": "Hướng dẫn",
+  "open": "Mở app",
+  "openWeb": "Mở trên trình duyệt",
+  "home": "Trang chủ",
+  "store": {
+    "ios": [
+      "Tải về trên",
+      "App Store"
+    ],
+    "android": [
+      "Tải trên",
+      "Google Play"
+    ],
+    "win": [
+      "Tải bản cho",
+      "Windows"
+    ],
+    "web": [
+      "Mở",
+      "bản web"
+    ]
+  },
+  "ctaTitle": "Dùng thử SuperMind — miễn phí",
+  "ctaText": "Không quảng cáo, không đăng ký gói. Sơ đồ, công việc và thói quen của bạn trên mọi thiết bị.",
+  "product": "Sản phẩm",
+  "get": "Tải về",
+  "useful": "Tài nguyên",
+  "company": "Công ty",
+  "about": "Về SuperMind",
+  "press": "Bộ tài liệu báo chí",
+  "support": "Hỗ trợ",
+  "privacy": "Quyền riêng tư",
+  "del": "Xóa tài khoản",
+  "alternatives": "So sánh thay thế",
+  "allGuides": "Tất cả hướng dẫn",
+  "readMore": "Tìm hiểu thêm",
+  "footer": "JARVIS SOFT LLP · Shymkent, Kazakhstan",
+  "langName": "Tiếng Việt",
+  "shotsLabel": "Ảnh chụp màn hình ứng dụng",
+  "updated": "Cập nhật",
+  "skip": "Chuyển đến nội dung",
+  "language": "Ngôn ngữ",
+  "soon": "Giao diện tiếng Việt đã có trên bản web; trên iPhone và Android sẽ có từ phiên bản 1.63.",
+  "notFound": [
+    "Không tìm thấy trang",
+    "Trang này không tồn tại. Có thể liên kết đã cũ.",
+    "Về trang chủ"
+  ],
+  "shots": [
+    "Sơ đồ tư duy “Mở quán cà phê”",
+    "Màn hình Hôm nay: công việc, thói quen và chi tiêu",
+    "Lịch 3 ngày",
+    "Theo dõi thói quen: chuỗi ngày và thói quen cần bỏ",
+    "Một ghi chú có liên kết",
+    "Tài chính cá nhân: tài khoản và chi theo danh mục",
+    "Công việc có mức ưu tiên và thẻ",
+    "Ma trận Eisenhower",
+    "Đồng hồ Pomodoro kèm âm thanh nền",
+    "Nghi thức buổi sáng “Lên kế hoạch ngày”: độ bận trong ngày"
+  ],
+  "storeName": "SuperMind: Lịch & Sơ đồ tư duy"
+}

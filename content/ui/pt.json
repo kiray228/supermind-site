@@ -1,0 +1,67 @@
+{
+  "features": "Recursos",
+  "download": "Baixar",
+  "faq": "Dúvidas",
+  "faqTitle": "Perguntas frequentes",
+  "guides": "Guias",
+  "open": "Abrir o app",
+  "openWeb": "Abrir no navegador",
+  "home": "Início",
+  "store": {
+    "ios": [
+      "Baixar na",
+      "App Store"
+    ],
+    "android": [
+      "Disponível no",
+      "Google Play"
+    ],
+    "win": [
+      "Baixar para",
+      "Windows"
+    ],
+    "web": [
+      "Abrir a",
+      "versão web"
+    ]
+  },
+  "ctaTitle": "Experimente o SuperMind, é grátis",
+  "ctaText": "Sem anúncios e sem assinaturas. Seus mapas, tarefas e hábitos em todos os aparelhos.",
+  "product": "Produto",
+  "get": "Baixar",
+  "useful": "Para você",
+  "company": "Empresa",
+  "about": "Sobre o SuperMind",
+  "press": "Imprensa",
+  "support": "Suporte",
+  "privacy": "Privacidade",
+  "del": "Excluir conta",
+  "alternatives": "Alternativas",
+  "allGuides": "Todos os guias",
+  "readMore": "Saiba mais",
+  "footer": "JARVIS SOFT LLP · Shymkent, Cazaquistão",
+  "langName": "Português (Brasil)",
+  "shotsLabel": "Telas do app",
+  "updated": "Atualizado em",
+  "skip": "Pular para o conteúdo",
+  "language": "Idioma",
+  "soon": "A interface em português já está na versão web; no iPhone e no Android ela chega com a versão 1.63.",
+  "notFound": [
+    "Página não encontrada",
+    "Esta página não existe. O link pode estar desatualizado.",
+    "Ir para a página inicial"
+  ],
+  "shots": [
+    "Mapa mental “Abrir uma cafeteria”",
+    "Tela Hoje: tarefas, hábitos e gastos",
+    "Calendário de 3 dias",
+    "Rastreador de hábitos: sequências e hábitos a largar",
+    "Uma nota com links",
+    "Finanças pessoais: contas e gastos por categoria",
+    "Tarefas com prioridades e tags",
+    "Matriz de Eisenhower",
+    "Timer Pomodoro com sons de fundo",
+    "Ritual da manhã “Planejar o dia”: a carga do dia"
+  ],
+  "storeName": "SuperMind: Planner e Mapas"
+}

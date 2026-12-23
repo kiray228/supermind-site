@@ -1,5 +1,5 @@
 // Сборка сайта supermind.kz: страницы из content/<язык>/*.html → готовые HTML с мета-тегами,
-// разметкой schema.org, hreflang (ru, en, kk, es), а также sitemap.xml, robots.txt, llms.txt и llms-full.txt.
+// разметкой schema.org, hreflang (20 языков), а также sitemap.xml, robots.txt, llms.txt и llms-full.txt.
 // Запуск: node build.mjs [папка-вывода]   (по умолчанию out/)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,15 +9,24 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'out'));
 const SITE = 'https://supermind.kz';
-const UPDATED = '2026-12-21'; // дата обновления страниц без своей даты
+const UPDATED = '2026-12-24'; // дата обновления страниц без своей даты
 const INDEXNOW_KEY = '5d0c2f8e9a7b41c6b3e1f4a2d8c6e9b7';
 // подтверждение прав в панелях поисковиков (на главных страницах)
 const VERIFY = [
   '<meta name="google-site-verification" content="b2UIPdANa8aP_6NxgoR37wvLkIjo7Ka_Bl5s3eqeteM">',
 ].join('\n');
-const LANGS = ['ru', 'en', 'kk', 'es'];
-const PREFIX = { ru: '', en: 'en/', kk: 'kk/', es: 'es/' };
-const LOCALE = { ru: 'ru_RU', en: 'en_US', kk: 'kk_KZ', es: 'es_419' };
+// Первые четыре языка ведутся вручную (UI ниже, content/<язык>), остальные — content/ui/<язык>.json и свой набор страниц:
+// ссылки на страницы, которых на языке нет, превращаются в обычный текст
+const MORE = ['zh', 'ja', 'ko', 'de', 'fr', 'pt', 'it', 'tr', 'ar', 'hi', 'id', 'vi', 'th', 'pl', 'uk', 'nl'];
+const LANGS = ['ru', 'en', 'kk', 'es', ...MORE];
+const PREFIX = Object.fromEntries(LANGS.map((l) => [l, l === 'ru' ? '' : `${l}/`]));
+const LOCALE = { ru: 'ru_RU', en: 'en_US', kk: 'kk_KZ', es: 'es_419', zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR', de: 'de_DE', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', tr: 'tr_TR', ar: 'ar_AR', hi: 'hi_IN', id: 'id_ID', vi: 'vi_VN', th: 'th_TH', pl: 'pl_PL', uk: 'uk_UA', nl: 'nl_NL' };
+/** lang страницы: письмо и вариант языка (hreflang и адрес — короткий код) */
+const TAG = { zh: 'zh-Hans', pt: 'pt-BR' };
+const tagOf = (l) => TAG[l] ?? l;
+const RTL = new Set(['ar']);
+/** false — в приложениях из магазинов новых языков ещё нет (появятся в 1.63): под кнопками магазинов пояснение `soon` */
+const APPS_HAVE_LANGS = false;
 
 const LINKS = {
   appStore: 'https://apps.apple.com/app/id6832500680',
@@ -29,7 +38,7 @@ const LINKS = {
   email: 'jarvis.soft.kz@gmail.com',
 };
 
-// Тексты оформления (шапка, подвал, кнопки) на четырёх языках
+// Тексты оформления (шапка, подвал, кнопки)
 const UI = {
   ru: {
     features: 'Возможности', download: 'Скачать', faq: 'Вопросы', faqTitle: 'Частые вопросы', guides: 'Статьи', open: 'Открыть',
@@ -89,6 +98,12 @@ const UI = {
   },
 };
 
+for (const l of MORE) UI[l] = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'ui', `${l}.json`), 'utf8'));
+Object.assign(UI.ru, { skip: 'К содержанию', language: 'Язык' });
+Object.assign(UI.en, { skip: 'Skip to content', language: 'Language' });
+Object.assign(UI.kk, { skip: 'Мазмұнға өту', language: 'Тіл' });
+Object.assign(UI.es, { skip: 'Ir al contenido', language: 'Idioma' });
+
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pathOf = (id) => (id === 'home' ? '' : `${id}/`);
 const urlOf = (lang, id) => `${SITE}/${PREFIX[lang]}${pathOf(id)}`;
@@ -117,7 +132,10 @@ const pages = [];
 for (const lang of LANGS) {
   const base = path.join(ROOT, 'content', lang);
   for (const file of walk(base)) {
-    const raw = fs.readFileSync(file, 'utf8');
+    let raw = fs.readFileSync(file, 'utf8');
+    // до 1.63 в магазинах на новых языках — английское название
+    const own = !APPS_HAVE_LANGS && UI[lang].storeName;
+    if (own) for (const f of [(s) => s, (s) => s.replace('&', '&amp;')]) raw = raw.replaceAll(f(own), f('SuperMind: Mind Map & Planner'));
     const m = raw.match(/^\s*<!--([\s\S]*?)-->/);
     if (!m) throw new Error(`Нет шапки JSON: ${file}`);
     let meta;
@@ -144,7 +162,7 @@ const ICON = {
 function storeButtons(lang) {
   const t = UI[lang].store;
   const b = (k, href, ext) => `<a class="store" href="${href}"${ext ? ' rel="noopener"' : ''} data-store="${k}">${ICON[k]}<span><small>${esc(t[k][0])}</small>${esc(t[k][1])}</span></a>`;
-  return `<div class="stores">${b('ios', LINKS.appStore, 1)}${b('android', LINKS.play, 1)}${b('win', LINKS.windows, 1)}${b('web', '/app/', 0)}</div>`;
+  return `<div class="stores">${b('ios', LINKS.appStore, 1)}${b('android', LINKS.play, 1)}${b('win', LINKS.windows, 1)}${b('web', '/app/', 0)}</div>${!APPS_HAVE_LANGS && UI[lang].soon ? `<p class="soon">${esc(UI[lang].soon)}</p>` : ''}`;
 }
 
 // скриншоты приложения на языке страницы: ru — /img/iphone-N.webp, остальные — /img/<lang>/iphone-N.webp
@@ -193,6 +211,13 @@ function cta(lang) {
   return `<section class="wrap section cta"><div class="card wide"><h2>${esc(t.ctaTitle)}</h2><p>${esc(t.ctaText)}</p>${storeButtons(lang)}</div></section>`;
 }
 
+/** ~/путь → страница своего языка; такой страницы на языке нет — остаётся текст ссылки */
+function links(lang, html) {
+  return html
+    .replace(/<a href="~\/([^"#]*)(#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g, (all, p, hash, text) => (find(lang, p.replace(/\/$/, '') || 'home') ? all : text))
+    .replace(/href="~\//g, `href="/${PREFIX[lang]}`);
+}
+
 function expand(lang, page) {
   let html = page.body
     .replace(/<!--@download-->/g, () => storeButtons(lang))
@@ -204,8 +229,7 @@ function expand(lang, page) {
   const faq = faqBlock(lang, page.meta.faq);
   html = html.includes('<!--@faq-->') ? html.replace('<!--@faq-->', faq) : html + faq;
   if (!page.meta.noCta && !page.body.includes('<!--@cta-->')) html += cta(lang);
-  // ~/путь → путь внутри своего языка
-  return html.replace(/href="~\//g, `href="/${PREFIX[lang]}`);
+  return links(lang, html);
 }
 
 function crumbsOf(page) {
@@ -244,7 +268,7 @@ function appNode(lang) {
     '@type': 'SoftwareApplication',
     '@id': `${SITE}/#app`,
     name: 'SuperMind',
-    alternateName: ['SuperMind: планер и карты', 'SuperMind: Mind Map & Planner', 'SuperMind: жоспар және карта', 'SuperMind: Agenda y mapas', 'SuperMind: интеллект-карты', 'SuperMind: карты и задачи', 'SuperMind: Mind Maps & Tasks', 'SuperMind by JARVIS SOFT', 'SuperMind (supermind.kz)'],
+    alternateName: ['SuperMind: планер и карты', 'SuperMind: Mind Map & Planner', 'SuperMind: жоспар және карта', 'SuperMind: Agenda y mapas', 'SuperMind: интеллект-карты', 'SuperMind: карты и задачи', 'SuperMind: Mind Maps & Tasks', ...(APPS_HAVE_LANGS ? MORE.map((l) => UI[l].storeName) : []), 'SuperMind by JARVIS SOFT', 'SuperMind (supermind.kz)'],
     url: `${SITE}/`,
     description: home.meta.description,
     applicationCategory: 'ProductivityApplication',
@@ -280,7 +304,7 @@ function jsonLd(page) {
     url,
     name: meta.title,
     description: meta.description,
-    inLanguage: lang,
+    inLanguage: tagOf(lang),
     isPartOf: { '@id': `${SITE}/#website` },
     about: { '@id': `${SITE}/#app` },
     primaryImageOfPage: `${SITE}/img/og-${lang}.png`,
@@ -301,7 +325,7 @@ function jsonLd(page) {
       '@id': `${url}#article`,
       headline: meta.h1,
       description: meta.description,
-      inLanguage: lang,
+      inLanguage: tagOf(lang),
       datePublished: meta.date || UPDATED,
       dateModified: meta.updated || meta.date || UPDATED,
       author: { '@id': 'https://jarvissoft.kz/#org' },
@@ -318,11 +342,11 @@ function jsonLd(page) {
 const cssHash = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'site.css'))).digest('hex').slice(0, 8);
 
 function langSwitch(page) {
-  return `<div class="langs">${LANGS.filter((l) => find(l, 'home')).map((l) => {
+  const items = LANGS.filter((l) => find(l, 'home')).map((l) => {
     const target = find(l, page.id) ? page.id : 'home';
-    const cur = l === page.lang;
-    return `<a href="${hrefOf(l, target)}" hreflang="${l}" lang="${l}"${cur ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`;
-  }).join('')}</div>`;
+    return `<a href="${hrefOf(l, target)}" hreflang="${l}" lang="${tagOf(l)}"${RTL.has(l) ? ' dir="rtl"' : ''}${l === page.lang ? ' aria-current="true"' : ''}>${esc(UI[l].langName)}</a>`;
+  }).join('');
+  return `<details class="langs"><summary aria-label="${esc(UI[page.lang].language)}: ${esc(UI[page.lang].langName)}">${ICON.web}<span>${page.lang.toUpperCase()}</span></summary><div>${items}</div></details>`;
 }
 
 function footer(lang) {
@@ -355,7 +379,7 @@ function render(page) {
   ${meta.heroButtons === false ? '' : storeButtons(lang)}
 </section>`;
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${tagOf(lang)}"${RTL.has(lang) ? ' dir="rtl"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -387,7 +411,7 @@ ${id === 'home' ? `${VERIFY}\n` : ''}
 <script type="application/ld+json">${jsonLd(page)}</script>
 </head>
 <body class="k-${meta.kind || 'page'}">
-<a class="skip" href="#main">${{ en: 'Skip to content', kk: 'Мазмұнға өту', es: 'Ir al contenido', ru: 'К содержанию' }[lang]}</a>
+<a class="skip" href="#main">${esc(t.skip)}</a>
 <header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="${hrefOf(lang, 'home')}"><img src="/img/icon.svg" alt="" width="28" height="28">SuperMind</a>
@@ -433,7 +457,7 @@ if (fs.existsSync(path.join(ROOT, 'static'))) for (const f of fs.readdirSync(pat
 
 // 404
 const nf = (l) => UI[l].notFound;
-write('404.html', `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 — SuperMind</title><meta name="robots" content="noindex"><link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=${cssHash}"></head><body><main class="wrap section nf"><img src="/img/icon.svg" alt="" width="64" height="64"><h1>404</h1>${LANGS.map((l) => `<p lang="${l}"><b>${esc(nf(l)[0])}.</b> ${esc(nf(l)[1])} <a href="${hrefOf(l, 'home')}">${esc(nf(l)[2])}</a></p>`).join('')}</main></body></html>`);
+write('404.html', `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 — SuperMind</title><meta name="robots" content="noindex"><link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=${cssHash}"></head><body><main class="wrap section nf"><img src="/img/icon.svg" alt="" width="64" height="64"><h1>404</h1>${LANGS.map((l) => `<p lang="${tagOf(l)}"${RTL.has(l) ? ' dir="rtl"' : ''}><b>${esc(nf(l)[0])}.</b> ${esc(nf(l)[1])} <a href="${hrefOf(l, 'home')}">${esc(nf(l)[2])}</a></p>`).join('')}</main></body></html>`);
 
 // sitemap.xml с языковыми версиями
 const ids = [...new Set(pages.map((p) => p.id))];
@@ -483,6 +507,10 @@ ${pages.filter((p) => p.lang === 'kk').map((p) => `- [${p.meta.h1}](${urlOf('kk'
 ## En español (América Latina)
 - [Inicio](${urlOf('es', 'home')}): ${esHome.meta.description}
 ${list('es')}
+${MORE.map((l) => `
+## ${UI[l].langName}
+- [${find(l, 'home').meta.h1}](${urlOf(l, 'home')}): ${find(l, 'home').meta.description}
+${pages.filter((p) => p.lang === l && p.id !== 'home').map((p) => `- [${p.meta.h1}](${urlOf(l, p.id)})`).join('\n')}`).join('\n')}
 
 ## Optional
 - [Full text of the site for LLMs](${SITE}/llms-full.txt)

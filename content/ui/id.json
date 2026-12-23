@@ -1,0 +1,67 @@
+{
+  "features": "Fitur",
+  "download": "Unduh",
+  "faq": "FAQ",
+  "faqTitle": "Pertanyaan yang sering diajukan",
+  "guides": "Panduan",
+  "open": "Buka",
+  "openWeb": "Buka di browser",
+  "home": "Beranda",
+  "store": {
+    "ios": [
+      "Unduh di",
+      "App Store"
+    ],
+    "android": [
+      "Dapatkan di",
+      "Google Play"
+    ],
+    "win": [
+      "Unduh untuk",
+      "Windows"
+    ],
+    "web": [
+      "Buka",
+      "versi web"
+    ]
+  },
+  "ctaTitle": "Coba SuperMind — gratis",
+  "ctaText": "Tanpa iklan, tanpa langganan. Peta, tugas, dan kebiasaan Anda di semua perangkat.",
+  "product": "Produk",
+  "get": "Unduh",
+  "useful": "Sumber daya",
+  "company": "Perusahaan",
+  "about": "Tentang SuperMind",
+  "press": "Kit pers",
+  "support": "Dukungan",
+  "privacy": "Privasi",
+  "del": "Hapus akun",
+  "alternatives": "Alternatif",
+  "allGuides": "Semua panduan",
+  "readMore": "Selengkapnya",
+  "footer": "JARVIS SOFT LLP · Shymkent, Kazakhstan",
+  "langName": "Bahasa Indonesia",
+  "shotsLabel": "Tangkapan layar aplikasi",
+  "updated": "Diperbarui",
+  "skip": "Langsung ke konten",
+  "language": "Bahasa",
+  "soon": "Antarmuka Bahasa Indonesia sudah tersedia di versi web; di iPhone dan Android hadir mulai versi 1.63.",
+  "notFound": [
+    "Halaman tidak ditemukan",
+    "Halaman ini tidak ada. Tautannya mungkin sudah usang.",
+    "Ke beranda"
+  ],
+  "shots": [
+    "Peta pikiran “Buka kedai kopi”",
+    "Layar Hari Ini: tugas, kebiasaan, dan pengeluaran",
+    "Kalender 3 hari",
+    "Habit tracker: runtunan dan kebiasaan yang dihentikan",
+    "Catatan dengan tautan",
+    "Keuangan pribadi: rekening dan pengeluaran per kategori",
+    "Tugas dengan prioritas dan tag",
+    "Matriks Eisenhower",
+    "Timer Pomodoro dengan suara latar",
+    "Ritual pagi “Rencanakan hari”: beban hari"
+  ],
+  "storeName": "SuperMind: Planner & Mind Map"
+}

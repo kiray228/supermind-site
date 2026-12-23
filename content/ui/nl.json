@@ -1,0 +1,67 @@
+{
+  "features": "Functies",
+  "download": "Downloaden",
+  "faq": "FAQ",
+  "faqTitle": "Veelgestelde vragen",
+  "guides": "Gidsen",
+  "open": "Openen",
+  "openWeb": "Open in de browser",
+  "home": "Home",
+  "store": {
+    "ios": [
+      "Download in de",
+      "App Store"
+    ],
+    "android": [
+      "Ontdek het op",
+      "Google Play"
+    ],
+    "win": [
+      "Download voor",
+      "Windows"
+    ],
+    "web": [
+      "Open de",
+      "webapp"
+    ]
+  },
+  "ctaTitle": "Probeer SuperMind: het is gratis",
+  "ctaText": "Geen advertenties, geen abonnementen. Je mindmaps, taken en gewoontes op al je apparaten.",
+  "product": "Product",
+  "get": "Downloaden",
+  "useful": "Handig",
+  "company": "Bedrijf",
+  "about": "Over SuperMind",
+  "press": "Persmap",
+  "support": "Support",
+  "privacy": "Privacy",
+  "del": "Account verwijderen",
+  "alternatives": "Alternatieven",
+  "allGuides": "Alle gidsen",
+  "readMore": "Meer lezen",
+  "footer": "JARVIS SOFT LLP · Shymkent, Kazachstan",
+  "langName": "Nederlands",
+  "shotsLabel": "Schermafbeeldingen van de app",
+  "updated": "Bijgewerkt",
+  "skip": "Naar de inhoud",
+  "language": "Taal",
+  "soon": "De Nederlandse interface staat al in de webversie; op iPhone en Android komt hij met versie 1.63.",
+  "notFound": [
+    "Pagina niet gevonden",
+    "Deze pagina bestaat niet. Misschien is de link verouderd.",
+    "Naar de homepage"
+  ],
+  "shots": [
+    "Mindmap ‘Opening koffiezaak’",
+    "Scherm Vandaag: taken, gewoontes en uitgaven",
+    "Agenda met 3 dagen",
+    "Habit tracker: reeksen en gewoontes afleren",
+    "Een notitie met links",
+    "Huishoudboekje: rekeningen en uitgaven per categorie",
+    "Taken met prioriteiten en tags",
+    "Eisenhowermatrix",
+    "Pomodoro timer met achtergrondgeluiden",
+    "Ochtendritueel ‘Plan je dag’: hoe vol je dag is"
+  ],
+  "storeName": "SuperMind: planner & mindmaps"
+}

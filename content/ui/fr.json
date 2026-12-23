@@ -1,0 +1,67 @@
+{
+  "features": "Fonctionnalités",
+  "download": "Télécharger",
+  "faq": "FAQ",
+  "faqTitle": "Questions fréquentes",
+  "guides": "Guides",
+  "open": "Ouvrir l’app",
+  "openWeb": "Ouvrir dans le navigateur",
+  "home": "Accueil",
+  "store": {
+    "ios": [
+      "Télécharger dans",
+      "l’App Store"
+    ],
+    "android": [
+      "Disponible sur",
+      "Google Play"
+    ],
+    "win": [
+      "Télécharger pour",
+      "Windows"
+    ],
+    "web": [
+      "Ouvrir",
+      "l’application web"
+    ]
+  },
+  "ctaTitle": "Essayez SuperMind, c’est gratuit",
+  "ctaText": "Sans pub ni abonnement. Vos cartes, tâches et habitudes sur tous vos appareils.",
+  "product": "Produit",
+  "get": "Télécharger",
+  "useful": "Ressources",
+  "company": "Entreprise",
+  "about": "À propos de SuperMind",
+  "press": "Espace presse",
+  "support": "Assistance",
+  "privacy": "Confidentialité",
+  "del": "Supprimer le compte",
+  "alternatives": "Alternatives",
+  "allGuides": "Tous les guides",
+  "readMore": "En savoir plus",
+  "footer": "JARVIS SOFT LLP · Chymkent, Kazakhstan",
+  "langName": "Français",
+  "shotsLabel": "Captures d’écran de l’app",
+  "updated": "Mis à jour le",
+  "skip": "Aller au contenu",
+  "language": "Langue",
+  "soon": "L’interface en français est déjà disponible dans la version web ; sur iPhone et Android, elle arrive avec la version 1.63.",
+  "notFound": [
+    "Page introuvable",
+    "Cette page n’existe pas. Le lien est peut-être périmé.",
+    "Retour à l’accueil"
+  ],
+  "shots": [
+    "Carte mentale « Ouverture du café »",
+    "Écran Aujourd’hui : tâches, habitudes et dépenses",
+    "Calendrier sur 3 jours",
+    "Suivi d’habitudes : séries et habitudes à arrêter",
+    "Une note avec des liens",
+    "Finances personnelles : comptes et dépenses par catégorie",
+    "Tâches avec priorités et tags",
+    "Matrice d’Eisenhower",
+    "Minuteur Pomodoro avec sons d’ambiance",
+    "Rituel du matin « Planifier la journée » : la charge du jour"
+  ],
+  "storeName": "SuperMind: agenda & mind map"
+}

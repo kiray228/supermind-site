@@ -1,0 +1,67 @@
+{
+  "features": "Funktionen",
+  "download": "Herunterladen",
+  "faq": "FAQ",
+  "faqTitle": "Häufige Fragen",
+  "guides": "Ratgeber",
+  "open": "App öffnen",
+  "openWeb": "Im Browser öffnen",
+  "home": "Startseite",
+  "store": {
+    "ios": [
+      "Laden im",
+      "App Store"
+    ],
+    "android": [
+      "Jetzt bei",
+      "Google Play"
+    ],
+    "win": [
+      "Download für",
+      "Windows"
+    ],
+    "web": [
+      "Zur",
+      "Web-App"
+    ]
+  },
+  "ctaTitle": "SuperMind ausprobieren – kostenlos",
+  "ctaText": "Keine Werbung, keine Abos. Deine Mindmaps, Aufgaben und Gewohnheiten auf jedem Gerät.",
+  "product": "Produkt",
+  "get": "Download",
+  "useful": "Nützliches",
+  "company": "Unternehmen",
+  "about": "Über SuperMind",
+  "press": "Pressematerial",
+  "support": "Support",
+  "privacy": "Datenschutz",
+  "del": "Konto löschen",
+  "alternatives": "Alternativen",
+  "allGuides": "Alle Ratgeber",
+  "readMore": "Mehr erfahren",
+  "footer": "JARVIS SOFT LLP · Schymkent, Kasachstan",
+  "langName": "Deutsch",
+  "shotsLabel": "Screenshots der App",
+  "updated": "Aktualisiert",
+  "skip": "Zum Inhalt springen",
+  "language": "Sprache",
+  "soon": "Die deutsche Oberfläche gibt es schon in der Web-Version; auf iPhone und Android kommt sie mit Version 1.63.",
+  "notFound": [
+    "Seite nicht gefunden",
+    "Diese Seite gibt es nicht. Vielleicht ist der Link veraltet.",
+    "Zur Startseite"
+  ],
+  "shots": [
+    "Mindmap „Café-Eröffnung“",
+    "Ansicht „Heute“: Aufgaben, Gewohnheiten und Ausgaben",
+    "Kalender mit 3 Tagen",
+    "Gewohnheitstracker: Serien und Gewohnheiten zum Ablegen",
+    "Notiz mit Verknüpfungen",
+    "Persönliche Finanzen: Konten und Ausgaben nach Kategorie",
+    "Aufgaben mit Prioritäten und Tags",
+    "Eisenhower-Matrix",
+    "Pomodoro-Timer mit Hintergrundklängen",
+    "Morgenritual „Tag planen“: die Auslastung des Tages"
+  ],
+  "storeName": "SuperMind: Planer & Mindmaps"
+}

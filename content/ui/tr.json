@@ -1,0 +1,67 @@
+{
+  "features": "Özellikler",
+  "download": "İndir",
+  "faq": "SSS",
+  "faqTitle": "Sık sorulan sorular",
+  "guides": "Rehberler",
+  "open": "Aç",
+  "openWeb": "Tarayıcıda aç",
+  "home": "Ana sayfa",
+  "store": {
+    "ios": [
+      "İndirin:",
+      "App Store"
+    ],
+    "android": [
+      "Hemen indirin:",
+      "Google Play"
+    ],
+    "win": [
+      "İndir:",
+      "Windows"
+    ],
+    "web": [
+      "Web sürümünü",
+      "açın"
+    ]
+  },
+  "ctaTitle": "SuperMind'ı deneyin — ücretsiz",
+  "ctaText": "Reklam yok, abonelik yok. Haritalarınız, görevleriniz ve alışkanlıklarınız her cihazınızda.",
+  "product": "Ürün",
+  "get": "İndir",
+  "useful": "Kaynaklar",
+  "company": "Şirket",
+  "about": "SuperMind hakkında",
+  "press": "Basın kiti",
+  "support": "Destek",
+  "privacy": "Gizlilik",
+  "del": "Hesabı sil",
+  "alternatives": "Alternatifler",
+  "allGuides": "Tüm rehberler",
+  "readMore": "Devamını okuyun",
+  "footer": "JARVIS SOFT LLP · Çimkent, Kazakistan",
+  "langName": "Türkçe",
+  "shotsLabel": "Uygulama ekran görüntüleri",
+  "updated": "Güncellendi",
+  "skip": "İçeriğe geç",
+  "language": "Dil",
+  "soon": "Türkçe arayüz web sürümünde hazır; iPhone ve Android'e 1.63 sürümüyle geliyor.",
+  "notFound": [
+    "Sayfa bulunamadı",
+    "Bu sayfa yok. Bağlantı eskimiş olabilir.",
+    "Ana sayfaya dön"
+  ],
+  "shots": [
+    "“Kahve dükkânı açılışı” zihin haritası",
+    "Bugün ekranı: görevler, alışkanlıklar ve harcamalar",
+    "3 günlük takvim",
+    "Alışkanlık takibi: seriler ve bırakılan alışkanlıklar",
+    "Bağlantılı bir not",
+    "Kişisel finans: hesaplar ve kategoriye göre harcamalar",
+    "Öncelik ve etiketli görevler",
+    "Eisenhower matrisi",
+    "Arka plan sesli Pomodoro zamanlayıcı",
+    "“Günü planla” sabah ritüeli: gün yükü"
+  ],
+  "storeName": "SuperMind: Ajanda & Planlayıcı"
+}
