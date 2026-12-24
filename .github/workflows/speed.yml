@@ -1,0 +1,30 @@
+# Скорость и качество страниц глазами Google (Lighthouse, телефон). Запуск вручную:
+#   gh workflow run speed.yml --repo kiray228/supermind-site -f pages="/ /en/"
+name: Скорость страниц
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: Адреса через пробел
+        default: '/ /en/ /en/mind-map/ /en/alternatives/ticktick/ /ja/ /ar/'
+permissions: {}
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Lighthouse
+        env:
+          PAGES: ${{ inputs.pages }}
+        run: |
+          set -f
+          echo "| Страница | Скорость | Доступность | Практики | SEO | LCP | CLS | TBT | Вес |" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|---|---|---|---|---|---|" | tee -a "$GITHUB_STEP_SUMMARY"
+          for p in $PAGES; do
+            npx --yes lighthouse@12 "https://supermind.kz$p" --quiet --chrome-flags="--headless=new" --output=json --output-path=r.json || { echo "| $p | ошибка |"; continue; }
+            P="$p" node -e '
+              const r=JSON.parse(require("fs").readFileSync("r.json")),c=r.categories,a=r.audits,s=(k)=>Math.round(c[k].score*100);
+              console.log(`| ${process.env.P} | ${s("performance")} | ${s("accessibility")} | ${s("best-practices")} | ${s("seo")} | ${a["largest-contentful-paint"].displayValue} | ${a["cumulative-layout-shift"].displayValue} | ${a["total-blocking-time"].displayValue} | ${a["total-byte-weight"].displayValue} |`);
+              for (const x of Object.values(a)) if (x.score!==null && x.score<0.9 && x.scoreDisplayMode!=="informative" && x.scoreDisplayMode!=="manual") console.error("   -", x.id, "|", x.title, "|", x.displayValue||"", "|", JSON.stringify((x.details?.items||[]).slice(0,3).map(i=>i.node?.snippet||i.url||i.source||"")).slice(0,300));
+            ' | tee -a "$GITHUB_STEP_SUMMARY"
+          done
