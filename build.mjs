@@ -9,7 +9,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'out'));
 const SITE = 'https://supermind.kz';
-const UPDATED = '2026-12-24'; // дата обновления страниц без своей даты
+/** Даты изменения страниц: content/dates.json, «язык/страница» → [отпечаток содержимого, дата].
+ *  Изменилось содержимое — локальная сборка сама ставит сегодняшнюю дату; файл нужно коммитить вместе со страницами. */
+const DATES_FILE = path.join(ROOT, 'content', 'dates.json');
+const DATES = fs.existsSync(DATES_FILE) ? JSON.parse(fs.readFileSync(DATES_FILE, 'utf8')) : {};
+const TODAY = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Almaty' });
 const INDEXNOW_KEY = '5d0c2f8e9a7b41c6b3e1f4a2d8c6e9b7';
 // подтверждение прав в панелях поисковиков (на главных страницах)
 const VERIFY = [
@@ -133,6 +137,7 @@ for (const lang of LANGS) {
   const base = path.join(ROOT, 'content', lang);
   for (const file of walk(base)) {
     let raw = fs.readFileSync(file, 'utf8');
+    const hash = crypto.createHash('md5').update(raw.replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
     // до 1.63 в магазинах на новых языках — английское название
     const own = !APPS_HAVE_LANGS && UI[lang].storeName;
     if (own) for (const f of [(s) => s, (s) => s.replace('&', '&amp;')]) raw = raw.replaceAll(f(own), f('SuperMind: Mind Map & Planner'));
@@ -145,9 +150,13 @@ for (const lang of LANGS) {
     for (const k of ['title', 'description', 'h1']) if (!meta[k]) throw new Error(`Нет "${k}" в ${file}`);
     if (meta.description.length > 170) console.warn(`! длинное описание (${meta.description.length}) ${lang}/${id}`);
     if (meta.title.length > 70) console.warn(`! длинный title (${meta.title.length}) ${lang}/${id}`);
-    pages.push({ lang, id, meta, body: raw.slice(m[0].length).trim(), file });
+    const key = `${lang}/${id}`;
+    if (DATES[key]?.[0] !== hash) DATES[key] = [hash, TODAY];
+    const updated = [DATES[key][1], meta.updated, meta.date].filter(Boolean).sort().at(-1);
+    pages.push({ lang, id, meta, updated, body: raw.slice(m[0].length).trim(), file });
   }
 }
+if (!process.env.CI) fs.writeFileSync(DATES_FILE, `${JSON.stringify(Object.fromEntries(pages.map((p) => [`${p.lang}/${p.id}`, DATES[`${p.lang}/${p.id}`]])), null, 0).replace(/\],/g, '],\n')}\n`);
 const find = (lang, id) => pages.find((p) => p.lang === lang && p.id === id);
 const langsOf = (id) => LANGS.filter((l) => find(l, id));
 
@@ -308,7 +317,7 @@ function jsonLd(page) {
     isPartOf: { '@id': `${SITE}/#website` },
     about: { '@id': `${SITE}/#app` },
     primaryImageOfPage: `${SITE}/img/og-${lang}.png`,
-    dateModified: meta.updated || UPDATED,
+    dateModified: page.updated,
   };
   if (crumbs.length) {
     webPage.breadcrumb = { '@id': `${url}#crumbs` };
@@ -326,8 +335,8 @@ function jsonLd(page) {
       headline: meta.h1,
       description: meta.description,
       inLanguage: tagOf(lang),
-      datePublished: meta.date || UPDATED,
-      dateModified: meta.updated || meta.date || UPDATED,
+      datePublished: meta.date || page.updated,
+      dateModified: page.updated,
       author: { '@id': 'https://jarvissoft.kz/#org' },
       publisher: { '@id': 'https://jarvissoft.kz/#org' },
       mainEntityOfPage: { '@id': `${url}#page` },
@@ -375,7 +384,7 @@ function render(page) {
   const hero = meta.hero === false ? '' : `<section class="hero wrap${id === 'home' ? ' home' : ''}">
   ${meta.eyebrow ? `<p class="eyebrow">${esc(meta.eyebrow)}</p>` : ''}<h1>${esc(meta.h1)}</h1>
   ${meta.lead ? `<p class="lead">${meta.lead}</p>` : ''}
-  ${meta.kind === 'guide' ? `<p class="meta">${esc(t.updated)}: ${esc(meta.updated || meta.date || UPDATED)} · JARVIS SOFT</p>` : ''}
+  ${meta.kind === 'guide' ? `<p class="meta">${esc(t.updated)}: ${esc(page.updated)} · JARVIS SOFT</p>` : ''}
   ${meta.heroButtons === false ? '' : storeButtons(lang)}
 </section>`;
   return `<!doctype html>
@@ -466,7 +475,7 @@ for (const id of ids) {
   const alts = langsOf(id);
   for (const l of alts) {
     const p = find(l, id);
-    sm.push(`<url><loc>${urlOf(l, id)}</loc><lastmod>${p.meta.updated || p.meta.date || UPDATED}</lastmod><changefreq>${id === 'home' ? 'weekly' : 'monthly'}</changefreq><priority>${id === 'home' ? '1.0' : p.meta.card ? '0.9' : '0.7'}</priority>`
+    sm.push(`<url><loc>${urlOf(l, id)}</loc><lastmod>${p.updated}</lastmod><changefreq>${id === 'home' ? 'weekly' : 'monthly'}</changefreq><priority>${id === 'home' ? '1.0' : p.meta.card ? '0.9' : '0.7'}</priority>`
       + alts.map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${urlOf(a, id)}"/>`).join('')
       + (alts.includes('en') ? `<xhtml:link rel="alternate" hreflang="x-default" href="${urlOf('en', id)}"/>` : '')
       + '</url>');

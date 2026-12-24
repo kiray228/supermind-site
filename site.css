@@ -190,3 +190,12 @@ h3 { font-size: 21px; line-height: 1.3; margin: 28px 0 8px; }
 :lang(ja) body, :lang(ja) h1, :lang(ja) h2 { word-break: auto-phrase; }
 :lang(ko) body { word-break: keep-all; }
 :lang(th) h1, :lang(hi) h1, :lang(ar) h1, :lang(vi) h1, :lang(th) h2, :lang(hi) h2, :lang(ar) h2 { line-height: 1.3; }
+/* таблицы сравнения из трёх столбцов на телефоне: название строки сверху, под ним — два значения рядом */
+@media (max-width: 640px) {
+  .table:has(td:nth-child(3)), .table:has(td:nth-child(3)) tbody { display: block; }
+  .table tr:has(> :nth-child(3)) { display: grid; grid-template-columns: 1fr 1fr; padding: 10px 0; }
+  .table tr:has(> :nth-child(3)) > * { border: 0; padding: 4px 14px; overflow-wrap: normal; word-break: normal; hyphens: auto; }
+  .table tr:has(> :nth-child(3)) > :first-child { grid-column: 1 / -1; }
+  .table tr:has(> :nth-child(3)) > th:first-child:empty { display: none; }
+  .table tr:has(> :nth-child(3)) + tr:has(> :nth-child(3)) { border-top: 1px solid var(--line); }
+}
