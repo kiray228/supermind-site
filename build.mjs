@@ -348,6 +348,8 @@ function jsonLd(page) {
 }
 
 // ── страница ────────────────────────────────────────────────────────────────
+// в таблицах сравнения первая ячейка строки — заголовок строки (для программ чтения с экрана)
+const rowHeads = (html) => html.replace(/<tr><td>(<b>.*?<\/b>)<\/td>/g, '<tr><th scope="row">$1</th>');
 const cssHash = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'site.css'))).digest('hex').slice(0, 8);
 
 function langSwitch(page) {
@@ -355,7 +357,7 @@ function langSwitch(page) {
     const target = find(l, page.id) ? page.id : 'home';
     return `<a href="${hrefOf(l, target)}" hreflang="${l}" lang="${tagOf(l)}"${RTL.has(l) ? ' dir="rtl"' : ''}${l === page.lang ? ' aria-current="true"' : ''}>${esc(UI[l].langName)}</a>`;
   }).join('');
-  return `<details class="langs"><summary aria-label="${esc(UI[page.lang].language)}: ${esc(UI[page.lang].langName)}">${ICON.web}<span>${page.lang.toUpperCase()}</span></summary><div>${items}</div></details>`;
+  return `<details class="langs"><summary aria-label="${page.lang.toUpperCase()} · ${esc(UI[page.lang].language)}: ${esc(UI[page.lang].langName)}">${ICON.web}<span>${page.lang.toUpperCase()}</span></summary><div>${items}</div></details>`;
 }
 
 function footer(lang) {
@@ -437,7 +439,7 @@ ${id === 'home' ? `${VERIFY}\n` : ''}
 ${crumbHtml}
 <main id="main">
 ${hero}
-${expand(lang, page)}
+${rowHeads(expand(lang, page))}
 </main>
 ${footer(lang)}
 </body>
