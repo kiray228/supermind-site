@@ -1,5 +1,6 @@
 # Скорость и качество страниц глазами Google (Lighthouse, телефон). Запуск вручную:
 #   gh workflow run speed.yml --repo kiray228/supermind-site -f pages="/ /en/"
+# (в Git Bash перед командой нужно MSYS_NO_PATHCONV=1, иначе первый адрес превратится в путь к папке)
 name: Скорость страниц
 on:
   workflow_dispatch:
