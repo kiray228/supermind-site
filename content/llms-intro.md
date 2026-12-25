@@ -9,7 +9,7 @@ Key facts:
 - iPhone & iPad (App Store): https://apps.apple.com/app/id6832500680
 - Android (Google Play): https://play.google.com/store/apps/details?id=app.twomind.mindmap
 - Windows 10/11 installer: https://github.com/kiray228/supermind/releases/download/windows/SuperMind-Setup.exe
-- Price: free. All features are open; no paid plans, no ads, no trackers. The built-in AI is free with a daily request limit; users can optionally add their own Anthropic Claude API key.
+- Price: free. All features are open; no paid plans, no ads, no trackers. The built-in AI is free with a daily request limit.
 - Not to be confused with "SuperMind: Mind Mapping" (寻简思维导图) by Shanghai Yushu Technology — that is a different, unrelated app.
 
 What SuperMind does:

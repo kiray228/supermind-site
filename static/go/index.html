@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SuperMind: сказал вслух, и дело записано</title>
+<meta name="description" content="Бесплатный планер: задачи голосом, привычки, цели, карты и финансы. iPhone, Android, Windows и браузер.">
+<!-- страница для тех, кто пришёл из роликов: в поиск не нужна, обычные страницы — / и /download/ -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://supermind.kz/download/">
+<meta property="og:title" content="SuperMind: сказал вслух, и дело записано">
+<meta property="og:description" content="Бесплатный планер: задачи голосом, привычки, цели, карты и финансы.">
+<meta property="og:image" content="https://supermind.kz/img/og-ru.png">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .go { max-width: 460px; margin: 0 auto; padding: 32px 20px calc(32px + env(safe-area-inset-bottom)); text-align: center; }
+  .go > img { border-radius: 18px; }
+  .go h1 { font-size: clamp(28px, 8vw, 38px); line-height: 1.12; margin: 18px 0 10px; }
+  .go .lead { color: var(--muted); font-size: 18px; margin: 0 0 24px; }
+  .go .main { display: block; padding: 16px 24px; font-size: 18px; }
+  .go .rest { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 14px 0 0; }
+  .go .rest a { padding: 10px 4px; }
+  .go ul { list-style: none; margin: 30px 0; padding: 0; text-align: start; display: grid; gap: 12px; }
+  .go li { background: var(--card); border-radius: 16px; padding: 14px 16px; }
+  .go figure { margin: 0 0 24px; }
+  .go figure img { width: 260px; max-width: 80%; height: auto; border-radius: 30px; border: 1px solid var(--line); }
+  .go small { color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="go">
+  <img src="/img/icon.svg" alt="" width="76" height="76">
+  <h1>Сказал вслух, и&nbsp;дело записано</h1>
+  <p class="lead">SuperMind — бесплатный планер: задачи, привычки, цели, карты и&nbsp;деньги в&nbsp;одном месте. Без рекламы и&nbsp;подписок.</p>
+  <a class="btn primary main" id="main" href="/download/">Скачать бесплатно</a>
+  <p class="rest" id="rest">
+    <a data-k="ios" href="https://apps.apple.com/app/id6832500680" rel="noopener">iPhone</a>
+    <a data-k="android" href="https://play.google.com/store/apps/details?id=app.twomind.mindmap" rel="noopener">Android</a>
+    <a data-k="win" href="https://github.com/kiray228/supermind/releases/download/windows/SuperMind-Setup.exe" rel="noopener">Windows</a>
+    <a data-k="web" href="/app/">Открыть в браузере</a>
+  </p>
+  <ul>
+    <li><b>🎙 Задача голосом.</b> «Позвонить маме завтра в 18:30» — встанет на своё время с напоминанием.</li>
+    <li><b>🔥 Привычки.</b> Серия не сгорает от одного пропуска: день можно пропустить или поставить на паузу.</li>
+    <li><b>💰 Траты.</b> «Потратил 2000 на такси» — и расход уже в списке, а на 80&nbsp;% бюджета придёт предупреждение.</li>
+  </ul>
+  <figure><img src="/img/iphone-2.webp" alt="Экран «Сегодня»: задачи, привычки и траты дня" width="260" height="564" loading="lazy"></figure>
+  <small><a href="/">Всё о SuperMind</a> · <a href="/privacy.html">Конфиденциальность</a></small>
+</main>
+<script>
+  // Откуда пришли: /go/ — Instagram, /go/?s=tiktok, /go/?s=youtube, /go/?s=telegram, /go/?s=threads.
+  // Метка уходит только в ссылку магазина, сама страница ничего не считает и не хранит.
+  (function () {
+    var asked = (new URLSearchParams(location.search).get('s') || 'instagram').toLowerCase();
+    var from = ['instagram', 'tiktok', 'youtube', 'telegram', 'threads'].indexOf(asked) >= 0 ? asked : 'other';
+    var links = {};
+    document.querySelectorAll('#rest a').forEach(function (a) { links[a.dataset.k] = a; });
+    // App Store считает переходы, только если есть номер разработчика (pt) из App Store Connect → «Аналитика» → «Кампании»
+    var pt = '';
+    links.ios.href += '?' + (pt ? 'pt=' + pt + '&' : '') + 'ct=go_' + from + '&mt=8';
+    links.android.href += '&referrer=' + encodeURIComponent('utm_source=' + from + '&utm_medium=video&utm_campaign=go');
+    var ua = navigator.userAgent;
+    var k = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios'
+      : /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : 'web';
+    var names = { ios: 'Скачать в App Store', android: 'Скачать в Google Play', win: 'Скачать для Windows', web: 'Открыть в браузере' };
+    var main = document.getElementById('main');
+    main.href = links[k].href;
+    main.textContent = names[k];
+    links[k].hidden = true;
+  })();
+</script>
+</body>
+</html>
