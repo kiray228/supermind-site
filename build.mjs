@@ -29,7 +29,7 @@ const LOCALE = { ru: 'ru_RU', en: 'en_US', kk: 'kk_KZ', es: 'es_419', zh: 'zh_CN
 const TAG = { zh: 'zh-Hans', pt: 'pt-BR' };
 const tagOf = (l) => TAG[l] ?? l;
 const RTL = new Set(['ar']);
-/** false — в приложениях из магазинов новых языков ещё нет (появятся в 1.63): под кнопками магазинов пояснение `soon` */
+/** false — в приложениях из магазинов новых языков ещё нет (в Google Play с 29.12.2026, в App Store — с выходом 1.64): под кнопками магазинов пояснение `soon` */
 const APPS_HAVE_LANGS = false;
 
 const LINKS = {
@@ -56,7 +56,7 @@ const UI = {
     footer: 'ТОО «JARVIS SOFT» · Шымкент, Казахстан',
     langName: 'Русский', shotsLabel: 'Скриншоты приложения', updated: 'Обновлено',
     notFound: ['Страница не найдена', 'Такой страницы нет. Возможно, ссылка устарела.', 'На главную'],
-    shots: ['Интеллект-карта «Открытие кофейни»', 'Экран «Сегодня»: задачи, привычки и траты дня', 'Календарь на 3 дня', 'Трекер привычек: серии и привычки «бросить»', 'Заметка со ссылками', 'Личные финансы: счета и траты по категориям', 'Задачи с приоритетами и тегами', 'Матрица Эйзенхауэра', 'Помодоро-таймер с фоновыми звуками', 'Утренний ритуал «Спланировать день»: загрузка дня'],
+    shots: ['Интеллект-карта «Открытие кофейни»', 'Экран «Сегодня»: задачи, привычки и траты дня', 'Календарь на 3 дня', 'Трекер привычек: серии и привычки «бросить»', 'Заметка со ссылками', 'Личные финансы: счета и траты по категориям', 'Задачи с приоритетами и тегами', 'Матрица Эйзенхауэра', 'Помодоро-таймер с фоновыми звуками', 'Утренний ритуал «Спланировать день»: загрузка дня', 'График смен в календаре: дневные, ночные и выходные', 'Семейный бюджет: сумма месяца, лимит и кто сколько потратил'],
   },
   en: {
     features: 'Features', download: 'Download', faq: 'FAQ', faqTitle: 'Frequently asked questions', guides: 'Guides', open: 'Open app',
@@ -70,7 +70,7 @@ const UI = {
     footer: 'JARVIS SOFT LLP · Shymkent, Kazakhstan',
     langName: 'English', shotsLabel: 'App screenshots', updated: 'Updated',
     notFound: ['Page not found', 'This page doesn’t exist. The link may be outdated.', 'Go to the home page'],
-    shots: ['Mind map “Coffee shop launch”', 'Today screen: tasks, habits and spending', '3-day calendar', 'Habit tracker: streaks and habits to quit', 'A note with links', 'Personal finance: accounts and spending by category', 'Tasks with priorities and tags', 'Eisenhower matrix', 'Pomodoro timer with background sounds', 'Morning ritual “Plan the day”: the day’s load'],
+    shots: ['Mind map “Coffee shop launch”', 'Today screen: tasks, habits and spending', '3-day calendar', 'Habit tracker: streaks and habits to quit', 'A note with links', 'Personal finance: accounts and spending by category', 'Tasks with priorities and tags', 'Eisenhower matrix', 'Pomodoro timer with background sounds', 'Morning ritual “Plan the day”: the day’s load', 'Shift schedule in the calendar: day shifts, night shifts and days off', 'Family budget: the month’s total, the limit and who spent how much'],
   },
   kk: {
     features: 'Мүмкіндіктер', download: 'Жүктеу', faq: 'Сұрақтар', faqTitle: 'Жиі қойылатын сұрақтар', guides: 'Мақалалар', open: 'Ашу',
@@ -84,7 +84,7 @@ const UI = {
     footer: '«JARVIS SOFT» ЖШС · Шымкент, Қазақстан',
     langName: 'Қазақша', shotsLabel: 'Қолданбаның скриншоттары', updated: 'Жаңартылды',
     notFound: ['Бет табылмады', 'Мұндай бет жоқ. Сілтеме ескірген болуы мүмкін.', 'Басты бетке'],
-    shots: ['«Кофехана ашу» ой картасы', '«Бүгін» экраны: тапсырмалар, әдеттер және шығындар', '3 күндік күнтізбе', 'Әдет трекері: сериялар және «тастау» әдеттері', 'Сілтемелері бар жазба', 'Жеке қаржы: шоттар және санаттар бойынша шығындар', 'Басымдығы мен тегтері бар тапсырмалар', 'Эйзенхауэр матрицасы', 'Фондық дыбыстары бар помодоро таймері', '«Күнді жоспарлау» таңғы рәсімі: күн жүктемесі'],
+    shots: ['«Кофехана ашу» ой картасы', '«Бүгін» экраны: тапсырмалар, әдеттер және шығындар', '3 күндік күнтізбе', 'Әдет трекері: сериялар және «тастау» әдеттері', 'Сілтемелері бар жазба', 'Жеке қаржы: шоттар және санаттар бойынша шығындар', 'Басымдығы мен тегтері бар тапсырмалар', 'Эйзенхауэр матрицасы', 'Фондық дыбыстары бар помодоро таймері', '«Күнді жоспарлау» таңғы рәсімі: күн жүктемесі', 'Күнтізбедегі ауысым кестесі: күндізгі, түнгі ауысымдар және демалыс', 'Отбасылық бюджет: айдың сомасы, лимит және кім қанша жұмсады'],
   },
   es: {
     features: 'Funciones', download: 'Descargar', faq: 'Preguntas', faqTitle: 'Preguntas frecuentes', guides: 'Guías', open: 'Abrir la app',
@@ -98,7 +98,7 @@ const UI = {
     footer: 'JARVIS SOFT LLP · Shymkent, Kazajistán',
     langName: 'Español', shotsLabel: 'Capturas de pantalla de la app', updated: 'Actualizado',
     notFound: ['Página no encontrada', 'Esta página no existe. Es posible que el enlace esté desactualizado.', 'Ir al inicio'],
-    shots: ['Mapa mental “Abrir mi cafetería”', 'Pantalla Hoy: tareas, hábitos y gastos del día', 'Calendario de 3 días', 'Control de hábitos: rachas y hábitos para dejar', 'Una nota con enlaces', 'Finanzas personales: cuentas y gastos por categoría', 'Tareas con prioridades y etiquetas', 'Matriz de Eisenhower', 'Temporizador Pomodoro con sonidos de fondo', 'Ritual de la mañana “Planear el día”: la carga del día'],
+    shots: ['Mapa mental “Abrir mi cafetería”', 'Pantalla Hoy: tareas, hábitos y gastos del día', 'Calendario de 3 días', 'Control de hábitos: rachas y hábitos para dejar', 'Una nota con enlaces', 'Finanzas personales: cuentas y gastos por categoría', 'Tareas con prioridades y etiquetas', 'Matriz de Eisenhower', 'Temporizador Pomodoro con sonidos de fondo', 'Ritual de la mañana “Planear el día”: la carga del día', 'Turnos de trabajo en el calendario: de día, de noche y días libres', 'Presupuesto familiar: total del mes, límite y cuánto gastó cada quien'],
   },
 };
 

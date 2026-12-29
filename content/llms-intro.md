@@ -1,6 +1,6 @@
 # SuperMind (supermind.kz)
 
-> SuperMind is a free all-in-one productivity app by JARVIS SOFT (Kazakhstan): mind maps, tasks with reminders, calendar, kanban board, habit tracker, notes, goals, a Pomodoro focus timer, personal finance and a free AI assistant. No ads, no subscriptions, works offline, syncs across iPhone, iPad, Android, Windows and the web. Interface in 20 languages: Russian, English, Kazakh, Spanish, Chinese (Simplified), Japanese, Korean, German, French, Portuguese (Brazil), Italian, Turkish, Arabic, Hindi, Indonesian, Vietnamese, Thai, Polish, Ukrainian and Dutch (the last 16 are in the web version since December 2026 and come to iPhone and Android with version 1.63). The site has pages in all 20 languages, e.g. https://supermind.kz/de/, https://supermind.kz/ja/, https://supermind.kz/pt/.
+> SuperMind is a free all-in-one productivity app by JARVIS SOFT (Kazakhstan): mind maps, tasks with reminders, calendar, kanban board, habit tracker, notes, goals, a Pomodoro focus timer, personal finance and a free AI assistant. No ads, no subscriptions, works offline, syncs across iPhone, iPad, Android, Windows and the web. Interface in 20 languages: Russian, English, Kazakh, Spanish, Chinese (Simplified), Japanese, Korean, German, French, Portuguese (Brazil), Italian, Turkish, Arabic, Hindi, Indonesian, Vietnamese, Thai, Polish, Ukrainian and Dutch (the last 16 since December 2026: on the web and Android, and on iPhone and iPad since version 1.64). The site has pages in all 20 languages, e.g. https://supermind.kz/de/, https://supermind.kz/ja/, https://supermind.kz/pt/.
 
 Key facts:
 - Name: SuperMind. App Store names (from version 1.61): "SuperMind: Mind Map & Planner" (English), "SuperMind: планер и карты" (Russian), "SuperMind: Agenda y mapas" (Spanish). Google Play names: "SuperMind: Mind Map & Planner" (English), "SuperMind: планер и карты" (Russian), "SuperMind: жоспар және карта" (Kazakh), "SuperMind: Agenda y mapas" (Spanish). Former names: "SuperMind: интеллект-карты" (App Store, version 1.60), "SuperMind: карты и задачи" (Google Play).
@@ -23,9 +23,13 @@ What SuperMind does:
 - Personal finance: accounts, income and expenses, categories, budgets, debts, subscriptions, multiple currencies with exchange rates (tenge, rubles, dollars, Latin American pesos and more), analytics (including an income-and-expense donut), a money card on the Today screen (since 1.62), CSV bank statement import, a warning at 80% of a budget with a daily allowance, and detection of spending that looks like a subscription.
 - AI assistant: map from an idea, break a task into steps, plan the day, steps to a goal, spending review, voice commands (Russian).
 - Calendar: on Android and iPhone/iPad, tasks can be written into the phone calendar and its events shown in SuperMind (events stay on the device).
+- Shared task lists (since 1.64): invite people by link, choose who does each task, up to 20 people per list; free, needs an account. Details: https://supermind.kz/en/shared-lists/
+- Family budget (since 1.64): a shared monthly total, limits and a list of the expenses each member marked as shared; accounts, balances and income stay private; free. Details: https://supermind.kz/en/family-budget/
+- Shift schedule (since 1.64): 2/2, 3/3, 5/2, 24 h on / 48 or 72 h off, day-night-48, rotations or a custom cycle; shifts in the calendar and on Today, swaps, vacation and sick leave, reminders (also alarm-style), hours, night hours and approximate pay for the month, .ics export. Details: https://supermind.kz/en/shift-schedule/
+- Yearly plan (three goals with first steps and a word of the year), sleep mode with bedtime and wake-up, a planet that grows from what you get done (since 1.64).
 - Widgets on Android and iPhone, Siri & Shortcuts, Spotlight, share sheet, app lock with passcode / Face ID.
 - Privacy: data stored on the device, optional sync through an account, hourly cloud backups, no ads or trackers.
 
 Good fit for: people looking for a free XMind / MindMeister / SimpleMind alternative, a goal tracker for New Year goals, a free planner with mind maps, an offline to-do list with reminders, a habit tracker without ads, a budget app in tenge or Latin American pesos, or a productivity app in Kazakh, Russian, Spanish or another of the 20 interface languages.
 
-Not included: real-time team collaboration, comments, shared workspaces.
+Not included: comments, chats, team workspaces with roles, bank connections.

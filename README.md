@@ -4,7 +4,7 @@
 
 Локально: `node build.mjs` → `out/`.
 
-Когда в магазины выйдет SuperMind 1.63 (в нём новые языки), поставить `APPS_HAVE_LANGS = true` в `build.mjs`: уйдут пояснения под кнопками магазинов и появятся местные названия приложения.
+Когда в App Store выйдет SuperMind 1.64 (в нём новые языки; в Google Play он уже есть с 29.12.2026), поставить `APPS_HAVE_LANGS = true` в `build.mjs`: уйдут пояснения под кнопками магазинов и появятся местные названия приложения.
 
 Обложки ссылок `img/og-<язык>.png` — `node scripts/store-shots/banners.mjs og …` в репозитории приложения (Google Chrome без окна; `scripts/og-es.html` — прежний вариант).
 
