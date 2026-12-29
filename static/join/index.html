@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Приглашение в SuperMind</title>
+<meta name="description" content="Общие списки дел и семейный бюджет в SuperMind — бесплатно.">
+<!-- приглашение в общий список или семейный бюджет: /join/#код. В поиск не нужна -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Приглашение в SuperMind">
+<meta property="og:description" content="Общие списки дел и семейный бюджет — бесплатно.">
+<meta property="og:image" content="https://supermind.kz/img/og-ru.png">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .join { max-width: 440px; margin: 0 auto; padding: 48px 20px calc(32px + env(safe-area-inset-bottom)); text-align: center; }
+  .join > img { border-radius: 18px; }
+  .join h1 { font-size: clamp(26px, 7vw, 34px); line-height: 1.15; margin: 20px 0 10px; overflow-wrap: anywhere; }
+  .join .lead { color: var(--muted); font-size: 17px; margin: 0 0 26px; }
+  .join .btn { display: block; padding: 16px 24px; font-size: 18px; margin: 0 0 10px; }
+  .join .note { color: var(--muted); font-size: 15px; margin: 18px 0 0; }
+  .join [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main class="join">
+  <img src="/img/icon.svg" alt="" width="76" height="76">
+  <h1 id="h"></h1>
+  <p class="lead" id="p"></p>
+  <a class="btn primary" id="app" hidden></a>
+  <a class="btn" id="web" hidden></a>
+  <p class="note" id="note" hidden></p>
+  <p class="note"><a href="/" id="about"></a></p>
+</main>
+<script>
+  // Код приглашения — в адресе после #: серверу сайта он не уходит. Кто и куда зовёт, отвечает API приложения.
+  (function () {
+    var T = {
+      ru: ['{who} приглашает вас', 'Вас пригласили', 'в общий список {name}', 'в семейный бюджет {name}', 'Войдите в SuperMind и нажмите «Присоединиться». Это бесплатно.', 'Открыть в приложении', 'Продолжить в браузере', 'Нужна версия 1.64 или новее. Если приглашение не открылось — обновите приложение или продолжите в браузере.', 'Приглашение больше не действует', 'Попросите прислать новую ссылку.', 'Что такое SuperMind'],
+      en: ['{who} invites you', 'You are invited', 'to the shared list {name}', 'to the family budget {name}', 'Sign in to SuperMind and tap “Join”. It is free.', 'Open in the app', 'Continue in the browser', 'You need version 1.64 or later. If the invitation does not open, update the app or continue in the browser.', 'This invitation no longer works', 'Ask for a new link.', 'What is SuperMind'],
+      kk: ['{who} сізді шақырады', 'Сізді шақырды', '{name} ортақ тізіміне', '{name} отбасылық бюджетіне', 'SuperMind-қа кіріп, «Қосылу» түймесін басыңыз. Бұл тегін.', 'Қолданбада ашу', 'Браузерде жалғастыру', '1.64 немесе одан жаңа нұсқа керек. Шақыру ашылмаса, қолданбаны жаңартыңыз немесе браузерде жалғастырыңыз.', 'Шақыру енді жарамсыз', 'Жаңа сілтеме сұраңыз.', 'SuperMind деген не'],
+      es: ['{who} te invita', 'Tienes una invitación', 'a la lista compartida {name}', 'al presupuesto familiar {name}', 'Entra en SuperMind y toca «Unirme». Es gratis.', 'Abrir en la app', 'Seguir en el navegador', 'Se necesita la versión 1.64 o posterior. Si la invitación no se abre, actualiza la app o sigue en el navegador.', 'Esta invitación ya no es válida', 'Pide un enlace nuevo.', 'Qué es SuperMind'],
+      de: ['{who} lädt dich ein', 'Du bist eingeladen', 'zur gemeinsamen Liste {name}', 'zum Familienbudget {name}', 'Melde dich bei SuperMind an und tippe auf „Beitreten“. Es ist kostenlos.', 'In der App öffnen', 'Im Browser fortfahren', 'Du brauchst Version 1.64 oder neuer. Öffnet sich die Einladung nicht, aktualisiere die App oder mach im Browser weiter.', 'Diese Einladung ist nicht mehr gültig', 'Bitte um einen neuen Link.', 'Was ist SuperMind'],
+      fr: ['{who} vous invite', 'Vous êtes invité', 'à la liste partagée {name}', 'au budget familial {name}', 'Connectez-vous à SuperMind et touchez « Rejoindre ». C’est gratuit.', 'Ouvrir dans l’application', 'Continuer dans le navigateur', 'La version 1.64 ou plus récente est nécessaire. Si l’invitation ne s’ouvre pas, mettez l’application à jour ou continuez dans le navigateur.', 'Cette invitation n’est plus valable', 'Demandez un nouveau lien.', 'Qu’est-ce que SuperMind'],
+      pt: ['{who} convida você', 'Você recebeu um convite', 'para a lista compartilhada {name}', 'para o orçamento familiar {name}', 'Entre no SuperMind e toque em “Participar”. É grátis.', 'Abrir no app', 'Continuar no navegador', 'É preciso a versão 1.64 ou mais recente. Se o convite não abrir, atualize o app ou continue no navegador.', 'Este convite não vale mais', 'Peça um novo link.', 'O que é o SuperMind'],
+      it: ['{who} ti invita', 'Hai ricevuto un invito', 'alla lista condivisa {name}', 'al budget familiare {name}', 'Accedi a SuperMind e tocca «Partecipa». È gratis.', 'Apri nell’app', 'Continua nel browser', 'Serve la versione 1.64 o successiva. Se l’invito non si apre, aggiorna l’app o continua nel browser.', 'Questo invito non è più valido', 'Chiedi un nuovo link.', 'Che cos’è SuperMind'],
+      tr: ['{who} sizi davet ediyor', 'Davet edildiniz', '{name} ortak listesine', '{name} aile bütçesine', 'SuperMind’e giriş yapın ve “Katıl”a dokunun. Ücretsizdir.', 'Uygulamada aç', 'Tarayıcıda devam et', '1.64 veya daha yeni sürüm gerekir. Davet açılmazsa uygulamayı güncelleyin veya tarayıcıda devam edin.', 'Bu davet artık geçerli değil', 'Yeni bir bağlantı isteyin.', 'SuperMind nedir'],
+      uk: ['{who} запрошує вас', 'Вас запросили', 'до спільного списку {name}', 'до сімейного бюджету {name}', 'Увійдіть у SuperMind і натисніть «Приєднатися». Це безкоштовно.', 'Відкрити в застосунку', 'Продовжити в браузері', 'Потрібна версія 1.64 або новіша. Якщо запрошення не відкрилося, оновіть застосунок або продовжте в браузері.', 'Запрошення більше не діє', 'Попросіть надіслати нове посилання.', 'Що таке SuperMind'],
+      pl: ['{who} zaprasza Cię', 'Masz zaproszenie', 'do wspólnej listy {name}', 'do budżetu rodzinnego {name}', 'Zaloguj się do SuperMind i dotknij „Dołącz”. To nic nie kosztuje.', 'Otwórz w aplikacji', 'Kontynuuj w przeglądarce', 'Potrzebna jest wersja 1.64 lub nowsza. Jeśli zaproszenie się nie otwiera, zaktualizuj aplikację albo kontynuuj w przeglądarce.', 'To zaproszenie już nie działa', 'Poproś o nowy link.', 'Czym jest SuperMind'],
+      nl: ['{who} nodigt je uit', 'Je bent uitgenodigd', 'voor de gedeelde lijst {name}', 'voor het gezinsbudget {name}', 'Log in bij SuperMind en tik op ‘Deelnemen’. Het is gratis.', 'Openen in de app', 'Doorgaan in de browser', 'Je hebt versie 1.64 of nieuwer nodig. Opent de uitnodiging niet, werk de app dan bij of ga verder in de browser.', 'Deze uitnodiging werkt niet meer', 'Vraag om een nieuwe link.', 'Wat is SuperMind'],
+      id: ['{who} mengundang Anda', 'Anda diundang', 'ke daftar bersama {name}', 'ke anggaran keluarga {name}', 'Masuk ke SuperMind lalu ketuk “Gabung”. Gratis.', 'Buka di aplikasi', 'Lanjutkan di browser', 'Perlu versi 1.64 atau lebih baru. Jika undangan tidak terbuka, perbarui aplikasi atau lanjutkan di browser.', 'Undangan ini sudah tidak berlaku', 'Mintalah tautan baru.', 'Apa itu SuperMind'],
+      vi: ['{who} mời bạn', 'Bạn được mời', 'vào danh sách chung {name}', 'vào ngân sách gia đình {name}', 'Đăng nhập SuperMind rồi chạm “Tham gia”. Hoàn toàn miễn phí.', 'Mở trong ứng dụng', 'Tiếp tục trên trình duyệt', 'Cần phiên bản 1.64 trở lên. Nếu lời mời không mở, hãy cập nhật ứng dụng hoặc tiếp tục trên trình duyệt.', 'Lời mời này không còn hiệu lực', 'Hãy xin liên kết mới.', 'SuperMind là gì'],
+      th: ['{who} เชิญคุณ', 'คุณได้รับคำเชิญ', 'เข้าร่วมรายการร่วม {name}', 'เข้าร่วมงบครอบครัว {name}', 'เข้าสู่ระบบ SuperMind แล้วแตะ “เข้าร่วม” ฟรี', 'เปิดในแอป', 'ใช้ต่อในเบราว์เซอร์', 'ต้องใช้เวอร์ชัน 1.64 ขึ้นไป หากคำเชิญไม่เปิด ให้อัปเดตแอปหรือใช้ต่อในเบราว์เซอร์', 'คำเชิญนี้ใช้ไม่ได้แล้ว', 'ขอลิงก์ใหม่', 'SuperMind คืออะไร'],
+      hi: ['{who} ने आपको बुलाया है', 'आपको बुलाया गया है', 'साझा सूची {name} में', 'पारिवारिक बजट {name} में', 'SuperMind में साइन इन करें और “शामिल हों” पर टैप करें। यह मुफ़्त है।', 'ऐप में खोलें', 'ब्राउज़र में जारी रखें', 'वर्शन 1.64 या नया चाहिए। न्योता न खुले तो ऐप अपडेट करें या ब्राउज़र में जारी रखें।', 'यह न्योता अब काम नहीं करता', 'नया लिंक माँगें।', 'SuperMind क्या है'],
+      ar: ['{who} يدعوك', 'لديك دعوة', 'إلى القائمة المشتركة {name}', 'إلى ميزانية العائلة {name}', 'سجّل الدخول إلى SuperMind واضغط «انضمام». الخدمة مجانية.', 'الفتح في التطبيق', 'المتابعة في المتصفح', 'يلزم الإصدار 1.64 أو أحدث. إذا لم تُفتح الدعوة فحدّث التطبيق أو تابع في المتصفح.', 'لم تعد هذه الدعوة صالحة', 'اطلب رابطًا جديدًا.', 'ما هو SuperMind'],
+      ja: ['{who}さんからの招待', '招待が届いています', '共有リスト {name}', '家族の予算 {name}', 'SuperMindにログインして「参加」をタップしてください。無料です。', 'アプリで開く', 'ブラウザで続ける', 'バージョン1.64以降が必要です。招待が開かない場合は、アプリを更新するか、ブラウザで続けてください。', 'この招待は無効になりました', '新しいリンクを送ってもらってください。', 'SuperMindとは'],
+      ko: ['{who}님이 초대했습니다', '초대를 받았습니다', '공유 목록 {name}', '가족 예산 {name}', 'SuperMind에 로그인하고 ‘참여’를 누르세요. 무료입니다.', '앱에서 열기', '브라우저에서 계속', '1.64 이상 버전이 필요합니다. 초대가 열리지 않으면 앱을 업데이트하거나 브라우저에서 계속하세요.', '이 초대는 더 이상 유효하지 않습니다', '새 링크를 요청하세요.', 'SuperMind란'],
+      zh: ['{who} 邀请你', '你收到了邀请', '加入共享清单 {name}', '加入家庭预算 {name}', '登录 SuperMind 并点按“加入”。完全免费。', '在应用中打开', '在浏览器中继续', '需要 1.64 或更高版本。如果邀请没有打开，请更新应用或在浏览器中继续。', '该邀请已失效', '请对方重新发送链接。', 'SuperMind 是什么']
+    };
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ru']).map(function (l) { return l.toLowerCase().split('-')[0]; });
+    var lang = langs.filter(function (l) { return T[l]; })[0] || 'en';
+    var t = T[lang];
+    var Q = { ru: '«»', uk: '«»', kk: '«»', es: '«»', fr: '«»', it: '«»', ar: '«»', de: '„“', pl: '„”', ja: '「」', zh: '“”', ko: '‘’' }[lang] || '“”';
+    document.documentElement.lang = lang;
+    if (lang === 'ar') document.documentElement.dir = 'rtl';
+    var $ = function (id) { return document.getElementById(id); };
+    $('about').textContent = t[10];
+    if (lang !== 'ru') $('about').href = '/' + lang + '/';
+    var token = (/^#([A-Za-z0-9_-]{10,64})$/.exec(location.hash) || [])[1];
+    var dead = function () {
+      $('h').textContent = t[8];
+      $('p').textContent = t[9];
+      ['app', 'web', 'note'].forEach(function (id) { $(id).hidden = true; });
+    };
+    if (!token) return dead();
+    $('h').textContent = t[1];
+    $('p').textContent = t[4];
+    var phone = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    var web = $('web');
+    web.href = '/app/#join=' + token;
+    web.textContent = t[6];
+    web.hidden = false;
+    if (phone) {
+      var app = $('app');
+      app.href = /Android/.test(navigator.userAgent)
+        ? 'intent://join?join=' + token + '#Intent;scheme=supermind;package=app.twomind.mindmap;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=app.twomind.mindmap') + ';end'
+        : 'supermind://join?join=' + token;
+      app.textContent = t[5];
+      app.hidden = false;
+      $('note').textContent = t[7];
+      $('note').hidden = false;
+    } else web.className = 'btn primary';
+    fetch('https://br-soft-term-b1xn6yim-supermind.compute.c-5.eu-central-1.aws.neon.tech/invites/' + token)
+      .then(function (r) { return r.status === 404 || r.status === 410 ? dead() : r.ok ? r.json() : null; })
+      .then(function (v) {
+        if (!v || !v.kind) return;
+        var name = (v.emoji ? v.emoji + ' ' : '') + (v.name ? Q[0] + v.name + Q[1] : '');
+        $('h').textContent = t[0].replace('{who}', v.owner) + ' ' + t[v.kind === 'budget' ? 3 : 2].replace('{name}', name).trim();
+      })
+      .catch(function () {});
+  })();
+</script>
+</body>
+</html>
